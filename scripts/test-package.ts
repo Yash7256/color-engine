@@ -29,7 +29,7 @@ function run(command: string, args: string[], cwd: string, label: string): boole
 }
 
 function main(): void {
-  const temp = mkdtempSync(join(tmpdir(), 'dre-package-consumer-'));
+  const temp = mkdtempSync(join(tmpdir(), 'color-engine-package-consumer-'));
   console.log(`Temp consumer project (outside repo): ${temp}`);
   try {
     if (!run('pnpm', ['build'], REPO, 'build')) {
@@ -49,7 +49,7 @@ function main(): void {
 
     writeFileSync(
       join(temp, 'package.json'),
-      `${JSON.stringify({ name: 'dre-package-consumer', version: '1.0.0', private: true, type: 'module' }, null, 2)}\n`,
+      `${JSON.stringify({ name: 'color-engine-package-consumer', version: '1.0.0', private: true, type: 'module' }, null, 2)}\n`,
     );
     // Offline install: the packed tarball has zero runtime dependencies, so
     // nothing is fetched from the network.
@@ -71,7 +71,7 @@ function main(): void {
       join(temp, 'esm-consumer.mjs'),
       [
         "import assert from 'node:assert/strict';",
-        "import { ALGORITHM_VERSION, ColorEngineError, SHADES, generateAdaptiveHarmony, parseHex, tryGenerateAdaptiveHarmony } from 'designers-room-engine';",
+        "import { ALGORITHM_VERSION, ColorEngineError, SHADES, generateAdaptiveHarmony, parseHex, tryGenerateAdaptiveHarmony } from 'color-engine';",
         "const result = generateAdaptiveHarmony({ primary: '#6750A4' });",
         "assert.equal(result.mode, 'adaptive-harmony');",
         'assert.equal(result.metadata.algorithmVersion, ALGORITHM_VERSION);',
@@ -95,7 +95,7 @@ function main(): void {
       join(temp, 'cjs-consumer.cjs'),
       [
         "const assert = require('node:assert/strict');",
-        "const { ColorEngineError, generateAdaptiveHarmony, tryGenerateAdaptiveHarmony } = require('designers-room-engine');",
+        "const { ColorEngineError, generateAdaptiveHarmony, tryGenerateAdaptiveHarmony } = require('color-engine');",
         "const result = generateAdaptiveHarmony({ primary: '#f60' });",
         "assert.equal(result.primary.normalized, '#FF6600');",
         "assert.equal(result.shades[result.primary.assignedShade], '#FF6600');",
@@ -109,8 +109,8 @@ function main(): void {
     writeFileSync(
       join(temp, 'consumer.mts'),
       [
-        "import { ALGORITHM_VERSION, ColorEngineError, SHADES, generateAdaptiveHarmony, parseHex, tryGenerateAdaptiveHarmony } from 'designers-room-engine';",
-        "import type { AdaptiveHarmonyResult, ColorEngineErrorCode, ColorErrorCode, ParsedHex, ScaleIssue, ScaleIssueCode, Shade } from 'designers-room-engine';",
+        "import { ALGORITHM_VERSION, ColorEngineError, SHADES, generateAdaptiveHarmony, parseHex, tryGenerateAdaptiveHarmony } from 'color-engine';",
+        "import type { AdaptiveHarmonyResult, ColorEngineErrorCode, ColorErrorCode, ParsedHex, ScaleIssue, ScaleIssueCode, Shade } from 'color-engine';",
         '',
         'function check(condition: unknown): asserts condition { if (!condition) throw new Error("consumer assertion failed"); }',
         'const result: AdaptiveHarmonyResult = generateAdaptiveHarmony({ primary: "#6750A4" });',
@@ -133,8 +133,8 @@ function main(): void {
     writeFileSync(
       join(temp, 'consumer.cts'),
       [
-        "import { generateAdaptiveHarmony, tryGenerateAdaptiveHarmony } from 'designers-room-engine';",
-        "import type { AdaptiveHarmonyResult } from 'designers-room-engine';",
+        "import { generateAdaptiveHarmony, tryGenerateAdaptiveHarmony } from 'color-engine';",
+        "import type { AdaptiveHarmonyResult } from 'color-engine';",
         '',
         'function check(condition: unknown): asserts condition { if (!condition) throw new Error("consumer assertion failed"); }',
         'const result: AdaptiveHarmonyResult = generateAdaptiveHarmony({ primary: "#6750A4" });',

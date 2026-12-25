@@ -29,7 +29,7 @@ export interface ColorEngineErrorOptions {
  *
  * @example
  * ```ts
- * import { generateAdaptiveHarmony, ColorEngineError } from 'designers-room-engine';
+ * import { generateAdaptiveHarmony, ColorEngineError } from 'color-engine';
  *
  * try {
  *   generateAdaptiveHarmony({ primary: '6750A4' });

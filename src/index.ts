@@ -1,5 +1,5 @@
 /**
- * Public entry point for designers-room-engine: adaptive harmony generation,
+ * Public entry point for color-engine: adaptive harmony generation,
  * strict hex parsing, and engine error types.
  */
 

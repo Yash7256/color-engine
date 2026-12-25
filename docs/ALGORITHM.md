@@ -1,6 +1,6 @@
 # Algorithm reference
 
-`designers-room-engine` generates an 11-shade adaptive harmony scale in OKLCH
+Color-Engine generates an 11-shade adaptive harmony scale in OKLCH
 from one strict `#RGB`/`#RRGGBB` primary. Every step is pure and deterministic;
 no randomness, platform globals, or runtime dependencies are used.
 

@@ -1,7 +1,8 @@
 {
-  "name": "designers-room-engine",
+  "name": "color-engine",
   "version": "0.1.0",
   "description": "Pure color engine for designers — strict TypeScript, no runtime dependencies.",
+  "author": "Aman Raj (Yash7256), Anvik Labs",
   "type": "module",
   "license": "MIT",
   "private": true,

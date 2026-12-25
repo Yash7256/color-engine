@@ -232,7 +232,7 @@ function generateChecked(options: unknown): AdaptiveHarmonyResult {
  *
  * @example
  * ```ts
- * import { generateAdaptiveHarmony } from 'designers-room-engine';
+ * import { generateAdaptiveHarmony } from 'color-engine';
  *
  * const result = generateAdaptiveHarmony({ primary: '#6750A4' });
  * console.log(result.primary.assignedShade, result.shades[500]);
@@ -262,7 +262,7 @@ export function generateAdaptiveHarmony(options: unknown): AdaptiveHarmonyResult
  *
  * @example
  * ```ts
- * import { tryGenerateAdaptiveHarmony } from 'designers-room-engine';
+ * import { tryGenerateAdaptiveHarmony } from 'color-engine';
  *
  * const result = tryGenerateAdaptiveHarmony({ primary: '#f60' });
  * if (result.ok) {

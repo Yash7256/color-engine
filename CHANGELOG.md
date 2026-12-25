@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `designers-room-engine` are documented here.
+All notable changes to `color-engine` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Changesets](https://github.com/changesets/changesets)
 to generate entries on release. The package is not yet published; the
