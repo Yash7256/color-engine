@@ -5,6 +5,7 @@ import { adjustChroma } from './chroma-adjustment';
 import { ANCHOR_LIGHTNESS, DARK_CHROMA_TRUST_HI, DARK_CHROMA_TRUST_LO, SHADES } from './constants';
 import type { Shade } from './constants';
 import type { PrimaryAnalysis } from './analyze-primary';
+import { shadeHue } from './hue-shift';
 
 export interface ShadeColor {
   hex: string;
@@ -46,7 +47,7 @@ function derivedEntry(
 ): ShadeColor {
   const l = computeLightness(primaryL, slot, shade, end);
   const c = adjustChroma(effectivePrimaryC, slot, shade, isAchromatic);
-  const fitted = fitChromaToGamut({ l, c, h: primaryH });
+  const fitted = fitChromaToGamut({ l, c, h: shadeHue(primaryH, primaryL, shade) });
   return Object.freeze({
     hex: oklchToHex(fitted),
     oklch: Object.freeze(fitted),

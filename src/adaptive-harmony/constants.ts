@@ -3,7 +3,7 @@
  * validation outcomes, or the result shape, and regenerate
  * `tests/regression/golden.json` with `scripts/update-golden.ts`.
  */
-export const ALGORITHM_VERSION = '1.0.0';
+export const ALGORITHM_VERSION = '2.0.0';
 
 export const SHADES = Object.freeze([
   50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950,
@@ -125,3 +125,10 @@ export const POSITION_THRESHOLDS: ReadonlyArray<
 
 export const DARKEST_SHADE: Shade = 950;
 export const LIGHTEST_SHADE: Shade = 50;
+
+/** Darker shades of yellow primaries rotate toward orange (see hue-shift.ts). */
+export const YELLOW_HUE_CENTER = 100;
+export const YELLOW_HUE_HALF_WIDTH = 40;
+export const YELLOW_HUE_MAX_SHIFT = 40;
+export const YELLOW_SHIFT_L_LO = 0.25;
+export const YELLOW_SHIFT_L_HI = 0.9;

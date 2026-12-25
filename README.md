@@ -39,7 +39,7 @@ console.log(result.shades[50]); // #F5F3FF
 console.log(result.shades[500]); // #9D85E7
 console.log(result.shades[700]); // #6750A4
 console.log(result.shades[950]); // #14082D
-console.log(result.metadata.algorithmVersion); // 1.0.0
+console.log(result.metadata.algorithmVersion); // 2.0.0
 ```
 
 Printed output:
@@ -50,7 +50,7 @@ Printed output:
 #9D85E7
 #6750A4
 #14082D
-1.0.0
+2.0.0
 ```
 
 A non-throwing variant is also available:
@@ -205,7 +205,7 @@ Error-only validation codes (never appear in `metadata.warnings`):
 
 ## Versioning and golden-test policy
 
-`ALGORITHM_VERSION` (currently `1.0.0`) identifies the exact generated output.
+`ALGORITHM_VERSION` (currently `2.0.0`) identifies the exact generated output.
 Any change that alters generated HEX values, primary analysis, assigned slots,
 or warnings is a breaking algorithm change:
 

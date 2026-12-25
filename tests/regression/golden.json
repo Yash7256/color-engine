@@ -1,5 +1,5 @@
 {
-  "algorithmVersion": "1.0.0",
+  "algorithmVersion": "2.0.0",
   "fixtureCount": 106,
   "fixtures": [
     {
@@ -32,7 +32,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -67,7 +67,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -102,7 +102,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -137,7 +137,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -172,7 +172,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -207,7 +207,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -233,16 +233,16 @@
           "200": "#FFD5A5",
           "300": "#FFBC6B",
           "400": "#F59E0B",
-          "500": "#D38700",
-          "600": "#AE6E00",
-          "700": "#865400",
-          "800": "#5C3800",
-          "900": "#361F00",
-          "950": "#1C0E00"
+          "500": "#D58600",
+          "600": "#B06C00",
+          "700": "#895200",
+          "800": "#5F3600",
+          "900": "#381D00",
+          "950": "#1E0D00"
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -267,17 +267,17 @@
           "100": "#FDE6B4",
           "200": "#F6CF77",
           "300": "#EAB308",
-          "400": "#CD9C00",
-          "500": "#B18600",
-          "600": "#926E00",
-          "700": "#715400",
-          "800": "#4E3A00",
-          "900": "#2E2100",
-          "950": "#191000"
+          "400": "#CF9B00",
+          "500": "#B78200",
+          "600": "#9D6800",
+          "700": "#7E4C00",
+          "800": "#5B3100",
+          "900": "#381A00",
+          "950": "#1F0C00"
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -303,16 +303,16 @@
           "200": "#C2ED9B",
           "300": "#A5E068",
           "400": "#84CC16",
-          "500": "#70B000",
-          "600": "#5B9000",
-          "700": "#446E00",
-          "800": "#2D4B00",
-          "900": "#182B00",
-          "950": "#0A1600"
+          "500": "#73AF00",
+          "600": "#618F00",
+          "700": "#4C6D00",
+          "800": "#344A00",
+          "900": "#1C2A00",
+          "950": "#0C1500"
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -347,7 +347,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -382,7 +382,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -417,7 +417,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -452,7 +452,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -487,7 +487,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -522,7 +522,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -557,7 +557,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -592,7 +592,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -627,7 +627,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -662,7 +662,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -697,7 +697,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -732,7 +732,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -767,7 +767,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -802,7 +802,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -837,7 +837,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -872,7 +872,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -907,7 +907,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -932,17 +932,17 @@
           "100": "#FFE9BD",
           "200": "#FFD57E",
           "300": "#FBBC05",
-          "400": "#DCA400",
-          "500": "#BD8C00",
-          "600": "#9B7300",
-          "700": "#785800",
-          "800": "#533C00",
-          "900": "#302100",
-          "950": "#191000"
+          "400": "#DFA200",
+          "500": "#C48800",
+          "600": "#A76C00",
+          "700": "#854F00",
+          "800": "#5F3300",
+          "900": "#391B00",
+          "950": "#1F0C00"
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -977,7 +977,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1012,7 +1012,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1047,7 +1047,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1082,7 +1082,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1117,7 +1117,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1152,7 +1152,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1187,7 +1187,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1222,7 +1222,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1257,7 +1257,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1292,7 +1292,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1327,7 +1327,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1362,7 +1362,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1397,7 +1397,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1432,7 +1432,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1467,7 +1467,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1502,7 +1502,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1537,7 +1537,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1572,7 +1572,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1607,7 +1607,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1642,7 +1642,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1677,7 +1677,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1712,7 +1712,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1747,7 +1747,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1782,7 +1782,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1817,7 +1817,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1852,7 +1852,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1887,7 +1887,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1922,7 +1922,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1957,7 +1957,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -1992,7 +1992,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2027,7 +2027,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2062,7 +2062,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2097,7 +2097,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2132,7 +2132,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2167,7 +2167,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2194,15 +2194,15 @@
           "300": "#C6C5C2",
           "400": "#ADACA9",
           "500": "#959391",
-          "600": "#7A7976",
+          "600": "#7B7976",
           "700": "#5E5C5A",
-          "800": "#403F3D",
-          "900": "#252421",
-          "950": "#12110F"
+          "800": "#413F3D",
+          "900": "#252322",
+          "950": "#131110"
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2237,7 +2237,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2272,7 +2272,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2296,18 +2296,18 @@
           "50": "#FFFF00",
           "100": "#F5F500",
           "200": "#E4E400",
-          "300": "#CFCF00",
-          "400": "#B5B500",
-          "500": "#9B9B00",
-          "600": "#7F7F00",
-          "700": "#626200",
-          "800": "#434300",
-          "900": "#262600",
-          "950": "#131300"
+          "300": "#D2CF00",
+          "400": "#BDB200",
+          "500": "#A99600",
+          "600": "#927700",
+          "700": "#765800",
+          "800": "#553A00",
+          "900": "#332000",
+          "950": "#1B0F00"
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2342,7 +2342,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2377,7 +2377,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2412,7 +2412,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2447,7 +2447,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2482,7 +2482,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2517,7 +2517,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2552,7 +2552,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2587,7 +2587,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2622,7 +2622,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2657,7 +2657,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2692,7 +2692,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2727,7 +2727,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2762,7 +2762,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2797,7 +2797,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2832,7 +2832,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2867,7 +2867,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2902,7 +2902,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2937,7 +2937,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -2972,7 +2972,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3007,7 +3007,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3042,7 +3042,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3077,7 +3077,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3112,7 +3112,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3147,7 +3147,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3182,7 +3182,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3217,7 +3217,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3252,7 +3252,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3287,7 +3287,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": [
             {
               "code": "MIN_LIGHTNESS_STEP",
@@ -3331,7 +3331,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3366,7 +3366,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3401,7 +3401,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3436,7 +3436,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3471,7 +3471,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3506,7 +3506,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3541,7 +3541,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3576,7 +3576,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3611,7 +3611,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3646,7 +3646,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3681,7 +3681,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }
@@ -3716,7 +3716,7 @@
         },
         "metadata": {
           "colorSpace": "OKLCH",
-          "algorithmVersion": "1.0.0",
+          "algorithmVersion": "2.0.0",
           "warnings": []
         }
       }

@@ -22,6 +22,7 @@ import {
 } from './constants';
 import type { Shade } from './constants';
 import type { PrimaryAnalysis } from './analyze-primary';
+import { shadeHue } from './hue-shift';
 import type { ShadeColor } from './shade-generation';
 
 export type ScaleIssueSeverity = 'error' | 'warning';
@@ -422,7 +423,10 @@ function validateScaleChecked(
     if (entry.shade === slot || entry.color.oklch.c < ACHROMATIC_EPSILON) {
       continue;
     }
-    const drift = hueDriftDegrees(entry.color.oklch.h, analysis.oklch.h);
+    const drift = hueDriftDegrees(
+      entry.color.oklch.h,
+      shadeHue(analysis.oklch.h, analysis.oklch.l, entry.shade),
+    );
     if (drift > INTENDED_HUE_TOLERANCE) {
       errors.push(
         issue(
@@ -441,7 +445,10 @@ function validateScaleChecked(
     if (entry.shade === slot || entry.color.oklch.c < HUE_CHECK_MIN_CHROMA) {
       continue;
     }
-    const drift = hueDriftDegrees(entry.fromHex.h, analysis.oklch.h);
+    const drift = hueDriftDegrees(
+      entry.fromHex.h,
+      shadeHue(analysis.oklch.h, analysis.oklch.l, entry.shade),
+    );
     if (drift > HUE_DRIFT_MAX) {
       warnings.push(
         issue(
