@@ -15,6 +15,8 @@ import { validateScale } from './validate-scale';
 export interface AdaptiveHarmonyOptions {
   /** Strict `#RGB` or `#RRGGBB` primary color; no trimming or coercion. */
   readonly primary: string;
+  /** Optional: pin the primary to this shade, e.g. while dragging a color picker. */
+  readonly slot?: Shade;
 }
 
 /** The analyzed primary color as included in the public result. */
@@ -90,7 +92,13 @@ function invalidOptions(options: unknown, reason: string): ColorEngineError {
   return new ColorEngineError('INVALID_OPTIONS', `${reason} (got: ${previewOf(options)}).`);
 }
 
-function readPrimary(options: unknown): Result<unknown, ColorEngineError> {
+function isShade(value: unknown): value is Shade {
+  return SHADES.some((shade) => shade === value);
+}
+
+function readOptions(
+  options: unknown,
+): Result<{ primary: unknown; slot: Shade | undefined }, ColorEngineError> {
   try {
     if (
       typeof options !== 'object' ||
@@ -105,7 +113,7 @@ function readPrimary(options: unknown): Result<unknown, ColorEngineError> {
       };
     }
     const keys = Reflect.ownKeys(options);
-    if (keys.length !== 1 || keys[0] !== 'primary') {
+    if (!keys.includes('primary') || keys.some((key) => key !== 'primary' && key !== 'slot')) {
       return {
         ok: false,
         error: invalidOptions(options, 'Options must have exactly one "primary" key'),
@@ -118,7 +126,11 @@ function readPrimary(options: unknown): Result<unknown, ColorEngineError> {
         error: invalidOptions(options, 'Options must include a "primary" value'),
       };
     }
-    return { ok: true, value: primary };
+    const slot = keys.includes('slot') ? (options as Record<string, unknown>)['slot'] : undefined;
+    if (keys.includes('slot') && !isShade(slot)) {
+      return { ok: false, error: invalidOptions(options, '"slot" must be one of 50..950') };
+    }
+    return { ok: true, value: { primary, slot: slot as Shade | undefined } };
   } catch {
     return { ok: false, error: invalidOptions(options, 'Options could not be inspected safely') };
   }
@@ -193,12 +205,12 @@ function buildResult(
 }
 
 function generateChecked(options: unknown): AdaptiveHarmonyResult {
-  const read = readPrimary(options);
+  const read = readOptions(options);
   if (!read.ok) {
     throw read.error;
   }
 
-  const parsed = parseHex(read.value);
+  const parsed = parseHex(read.value.primary);
   if (!parsed.ok) {
     throw new ColorEngineError(
       'INVALID_PRIMARY',
@@ -208,7 +220,7 @@ function generateChecked(options: unknown): AdaptiveHarmonyResult {
   }
 
   const analysis = analyzePrimary(parsed.value);
-  const slot = getShadePosition(analysis.oklch.l);
+  const slot = read.value.slot ?? getShadePosition(analysis.oklch.l);
   const scale = generateShades(parsed.value, analysis, slot);
   const validation = validateScale(scale, parsed.value, analysis, slot);
   if (!validation.ok) {
