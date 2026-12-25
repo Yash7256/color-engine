@@ -1,137 +1,248 @@
 # designers-room-engine
 
-A perceptual color engine for designers: OKLCH / OKLab color science, CSS Color 4
-parsing and conversion, WCAG 2.x contrast, and APCA advanced contrast analysis —
-built with strict TypeScript tooling.
+A dependency-free, strict TypeScript color engine that builds an 11-shade adaptive
+harmony scale from a single strict HEX primary color. Pure, deterministic, and
+browser-safe (no Node builtins in the bundle).
 
 ## Install
 
 ```sh
-npm install designers-room-engine
-# or
 pnpm add designers-room-engine
+# or: npm install designers-room-engine
+# or: yarn add designers-room-engine
 ```
 
-Requires Node.js ≥ 20. Ships dual ESM + CJS builds with TypeScript declarations:
+Requires Node.js 22 or newer for the package tooling; the bundled ESM/CJS output
+has no runtime dependencies and works in browsers. The package is currently marked
+`private: true` until publishing is decided.
+
+## Supported environments
+
+- **Node.js >= 22** (`engines.node`). Verified against the
+  [Node.js release schedule](https://nodejs.org/en/about/releases/): Node 20 is
+  end-of-life, while 22, 24, and 26 are LTS lines — CI tests all three.
+- **Modern evergreen browsers** (current Chrome, Edge, Firefox, and Safari).
+  The bundle uses no Node builtins and was verified headlessly in Chromium,
+  Firefox, and WebKit (`pnpm test:engines`).
+- **TypeScript** consumers via NodeNext and Bundler module resolution; both the
+  ESM (`dist/index.js` / `dist/index.d.ts`) and CJS (`dist/index.cjs` /
+  `dist/index.d.cts`) entry points are published.
+
+## Quick start
 
 ```ts
-import { toOklch, wcagContrast, apcaContrast } from 'designers-room-engine';
+import { generateAdaptiveHarmony } from 'designers-room-engine';
+
+const result = generateAdaptiveHarmony({ primary: '#6750A4' });
+console.log(result.primary.assignedShade); // 700
+console.log(result.shades[50]); // #F5F3FF
+console.log(result.shades[500]); // #9D85E7
+console.log(result.shades[700]); // #6750A4
+console.log(result.shades[950]); // #14082D
+console.log(result.metadata.algorithmVersion); // 1.0.0
 ```
 
-## Usage
+Printed output:
+
+```text
+700
+#F5F3FF
+#9D85E7
+#6750A4
+#14082D
+1.0.0
+```
+
+A non-throwing variant is also available:
 
 ```ts
-import {
-  apcaContrast,
-  deltaEOk,
-  formatOklch,
-  mixOklch,
-  paletteSteps,
-  parseColor,
-  toHex,
-  toOklch,
-  wcagContrast,
-  wcagLevelForRatio,
-} from 'designers-room-engine';
+import { tryGenerateAdaptiveHarmony } from 'designers-room-engine';
 
-// OKLCH — perceptual authoring space
-toOklch('#ff0000');
-// { mode: 'oklch', l: 0.627955…, c: 0.257683…, h: 29.23388… }
-
-formatOklch('#ff0000'); // 'oklch(0.628 0.2577 29.2339)'
-
-// Any CSS Color 4 input works: hex, rgb(), hsl(), oklch(), color(display-p3 …), named colors
-toHex('oklch(45% 0.31 264)'); // sRGB hex, gamut-mapped
-parseColor('not-a-color'); // throws TypeError
-
-// OKLab color difference (ΔE OK): 0 = identical, ~0.02 ≈ one JND
-deltaEOk('#ff0000', '#0000ff');
-
-// WCAG 2.x contrast (1–21, symmetric)
-wcagContrast('#767676', '#ffffff'); // 4.5422… — the canonical AA gray
-wcagLevelForRatio(4.5); // 'AA'
-
-// APCA 0.1.9 lightness contrast — polarity sensitive, text first
-apcaContrast('#000000', '#ffffff'); // ≈ 106.0 (dark on light)
-apcaContrast('#ffffff', '#000000'); // ≈ -107.9 (light on dark)
-
-// Perceptual gradients and palettes, mixed in OKLCH
-mixOklch('#000000', '#ffffff', 0.5); // '#636363'
-paletteSteps('#000000', '#ffffff', 3); // ['#000000', '#636363', '#ffffff']
+const outcome = tryGenerateAdaptiveHarmony({ primary: '#f60' });
+if (outcome.ok) {
+  console.log(outcome.value.shades[500]);
+} else {
+  console.error(outcome.error.code, outcome.error.message);
+}
 ```
 
-### Notes
+`parseHex` is exposed for strict HEX validation on its own:
 
-- **WCAG** functions assume opaque colors (as the WCAG definition does); alpha is
-  ignored there. `apcaContrast` composites translucent text over its background.
-- **APCA** is polarity-sensitive: pass the text color first. Positive `Lc` means
-  dark text on a light background, negative means light on dark. As a rough guide,
-  |Lc| 60 ≈ WCAG 4.5:1.
+```ts
+import { parseHex } from 'designers-room-engine';
 
-## Technology stack
-
-| Area            | Technology          | Responsibility                                                                                           |
-| --------------- | ------------------- | -------------------------------------------------------------------------------------------------------- |
-| Language        | TypeScript (strict) | Type safety (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, …)                      |
-| Runtime/tooling | Node.js ≥ 20        | Development and package tooling                                                                          |
-| Testing         | Vitest              | Unit, integration and regression tests                                                                   |
-| Build           | tsup                | ESM, CJS and TypeScript declaration bundles                                                              |
-| Quality         | ESLint + Prettier   | Linting and formatting                                                                                   |
-| Color           | OKLCH / OKLab       | Perceptual representation and color-difference calculations (via [culori](https://culori.space/))        |
-| Color           | sRGB / CSS Color 4  | Parsing, conversion and serialization of CSS colors (via culori)                                         |
-| Accessibility   | WCAG 2.x            | Contrast ratios and AA/AAA grading (implemented in `src/color/contrast.ts`)                              |
-| Accessibility   | APCA 0.1.9          | Advanced perceptual contrast (via [apca-w3](https://github.com/Myndex/apca-w3))                          |
-| Packages        | pnpm                | Package management (pinned via `packageManager`)                                                         |
-| CI/release      | GitHub Actions      | Lint, format, typecheck, test and build on Node 20/22/24; Changesets-driven npm releases with provenance |
-| Versioning      | Changesets          | Version bumps and changelogs                                                                             |
-
-Turborepo is intentionally **not** included: this is a single-package repository.
-Add Turborepo (and a `pnpm-workspace.yaml` with `packages/*`) only when the repo
-actually grows multiple packages.
-
-## Scripts
-
-| Script                                                 | Description                                                    |
-| ------------------------------------------------------ | -------------------------------------------------------------- |
-| `pnpm build`                                           | Bundle ESM + CJS + declarations to `dist/` (tsup)              |
-| `pnpm dev`                                             | Watch-mode build                                               |
-| `pnpm typecheck`                                       | `tsc --noEmit`, strict mode                                    |
-| `pnpm lint` / `pnpm lint:fix`                          | ESLint (flat config)                                           |
-| `pnpm format` / `pnpm format:check`                    | Prettier write / check                                         |
-| `pnpm test` / `pnpm test:watch` / `pnpm test:coverage` | Vitest                                                         |
-| `pnpm changeset`                                       | Add a changeset describing your change (required for releases) |
-| `pnpm version-packages`                                | Apply changesets: bump versions, update `CHANGELOG.md`         |
-| `pnpm release`                                         | Build and publish to npm via Changesets                        |
-
-## Repository layout
-
-```
-src/color/convert.ts      Parsing + OKLCH/OKLab/sRGB conversion and serialization
-src/color/contrast.ts     WCAG 2.x contrast, APCA, ΔE OK
-src/color/interpolate.ts  OKLCH mixing and palette gradients
-src/color/types.ts        Public types (ColorInput, Rgb255, WcagOptions, …)
-src/apca-w3.d.ts          Local typings for apca-w3 (ships none)
-test/                     Vitest suites mirroring src/color/
-.github/workflows/        CI and Changesets release automation
-.changeset/               Changesets config + pending changesets
+const parsed = parseHex('#f60');
+if (parsed.ok) {
+  console.log(parsed.value.normalized); // '#FF6600'
+  console.log(parsed.value.rgb); // { r: 255, g: 102, b: 0 }
+}
 ```
 
-## Contributing
+## Options reference
 
-```sh
-pnpm install
-pnpm test        # tests
-pnpm lint        # lint + format check (`pnpm format` to fix)
-pnpm typecheck
-pnpm build
+`generateAdaptiveHarmony(options: unknown)` and
+`tryGenerateAdaptiveHarmony(options: unknown)` accept a plain object with exactly
+one own key, `primary`:
+
+| Key       | Type     | Description                                                                         |
+| --------- | -------- | ----------------------------------------------------------------------------------- |
+| `primary` | `string` | Strict `#RGB` or `#RRGGBB` hex color. No trimming, coercion, or color-name parsing. |
+
+The TypeScript interface `AdaptiveHarmonyOptions` describes the valid shape, while
+the runtime accepts `unknown` and rejects anything outside the contract with
+`INVALID_OPTIONS`. Both functions never echo more than 32 characters of caller
+input in error messages. `tryGenerateAdaptiveHarmony` never throws and returns
+`Result<AdaptiveHarmonyResult, ColorEngineError>`.
+
+## Result reference
+
+`AdaptiveHarmonyResult` is deeply frozen plain data (no class instances, Maps, or
+shared mutable references). Its `primary` field is an `AdaptiveHarmonyPrimary`:
+`input` is the caller's exact string, `normalized` the uppercase `#RRGGBB`,
+`assignedShade` the dynamically positioned slot, `isAchromatic` whether the
+primary has (unrounded) chroma below `1e-6`, and `oklch` its OKLCH coordinates.
+The `oklch` numbers are **rounded for cross-engine reproducibility** — `l` and
+`c` to 6 decimal places, `h` to 4 decimal places (a hue that rounds to 360 is
+reported as 0) — so the public numbers are identical across JavaScript engines.
+Rounding is display-only: slot assignment, shade generation, and
+`isAchromatic` use the unrounded values, and every HEX value is unchanged:
+
+```ts
+interface AdaptiveHarmonyResult {
+  readonly mode: 'adaptive-harmony';
+  readonly primary: {
+    readonly input: string; // exact caller string
+    readonly normalized: string; // uppercase #RRGGBB
+    readonly assignedShade: Shade; // 50|100|...|950, dynamically positioned
+    readonly oklch: { readonly l: number; readonly c: number; readonly h: number }; // rounded: l/c 6dp, h 4dp
+    readonly isAchromatic: boolean;
+  };
+  readonly shades: Readonly<Record<Shade, string>>; // 11 uppercase #RRGGBB values
+  readonly metadata: {
+    readonly colorSpace: 'OKLCH';
+    readonly algorithmVersion: string; // ALGORITHM_VERSION
+    readonly warnings: readonly AdaptiveHarmonyWarning[];
+  };
+}
 ```
 
-For any user-facing change, add a changeset (`pnpm changeset`) and pick a bump:
-`patch` (fixes), `minor` (features), `major` (breaking changes). Merging the
-auto-created "version packages" PR publishes to npm via GitHub Actions
-(requires an `NPM_TOKEN` repository secret).
+`AdaptiveHarmonyWarning` has the JSON-safe shape
+`{ code, shade, message, value?, limit?, shades? }`: `shade` is a `Shade` or
+`null` (never `undefined`) for scale-wide warnings, `value` is the measured
+quantity rounded to 6 decimal places, `limit` is the threshold it was compared
+against, and `shades` is the `[Shade, Shade]` pair for warnings that concern
+two adjacent shades. Optional fields are omitted rather than set to
+`undefined`. `ScaleIssue` is the internal validation issue type (it adds
+`severity`, and the same optional `value`/`limit`/`shades` fields);
+`ScaleIssueCode` and `ScaleIssueSeverity` are its code/severity unions.
 
-## License
+The public exports from the package root are:
 
-MIT — see [LICENSE](./LICENSE). APCA (`apca-w3`) is used under the W3 license
-for web-content accessibility guidance.
+- Values: `generateAdaptiveHarmony`, `tryGenerateAdaptiveHarmony`, `parseHex`,
+  `ColorEngineError`, `COLOR_ERROR_MESSAGES`, `ALGORITHM_VERSION`, `SHADES`.
+- Types: `Shade`, `AdaptiveHarmonyResult`, `AdaptiveHarmonyPrimary`,
+  `AdaptiveHarmonyOptions`, `AdaptiveHarmonyWarning`, `ScaleIssue`,
+  `ScaleIssueCode`, `ScaleIssueSeverity`, `ColorEngineErrorCode`,
+  `ColorEngineErrorOptions`, `ParseHexResult`, `ColorError`, `ColorErrorCode`,
+  `ParsedHex`, `Result`.
+
+## Error codes
+
+Every exception from `generateAdaptiveHarmony` is a `ColorEngineError` with a
+`code`, `message`, and optional `parseCode`, `issues`, or `cause`. The `code`
+is a `ColorEngineErrorCode` (`'INVALID_OPTIONS' | 'INVALID_PRIMARY' |
+'SCALE_VALIDATION_FAILED' | 'INTERNAL_ERROR'`). The optional constructor
+payload is described by `ColorEngineErrorOptions`:
+`{ issues?: readonly ScaleIssue[]; parseCode?: ColorErrorCode; cause?: unknown }`
+— `issues` are the frozen error-severity `ScaleIssue`s for
+`SCALE_VALIDATION_FAILED`, `parseCode` is the underlying hex parse code for
+`INVALID_PRIMARY`, and `cause` is the original exception for `INTERNAL_ERROR`.
+
+| Code                      | Meaning                                                                                                                                                 | Payload                                         |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `INVALID_OPTIONS`         | Options are not a plain object with exactly one `primary` key (non-object, array, null, unknown key, missing/undefined primary, throwing getter/proxy). | —                                               |
+| `INVALID_PRIMARY`         | `options.primary` failed strict HEX parsing.                                                                                                            | `parseCode`: the underlying `ColorErrorCode`    |
+| `SCALE_VALIDATION_FAILED` | A generated scale failed one or more validation checks.                                                                                                 | `issues`: frozen `ScaleIssue[]` of error issues |
+| `INTERNAL_ERROR`          | An unexpected exception occurred in the pipeline.                                                                                                       | `cause`: the original exception                 |
+
+`parseHex` returns a `ParseHexResult` — the shared `Result` type,
+`Result<ParsedHex, ColorError>` — where `ParsedHex` is
+`{ input, normalized, rgb: { r, g, b } }` and `ColorError` is
+`{ code: ColorErrorCode, message }`. `COLOR_ERROR_MESSAGES` is the frozen
+`Record<ColorErrorCode, string>` mapping each code below to its plain-language
+message (for example `NOT_A_STRING: 'Hex color must be a string.'`).
+
+Underlying `parseHex` codes (`ColorErrorCode`) carried by `INVALID_PRIMARY.parseCode`:
+
+| Code                | Meaning                                                    |
+| ------------------- | ---------------------------------------------------------- |
+| `NOT_A_STRING`      | `primary` is not a primitive string.                       |
+| `EMPTY_INPUT`       | `primary` is an empty string.                              |
+| `MISSING_HASH`      | `primary` does not begin with `#`.                         |
+| `INVALID_LENGTH`    | Fewer or more than 3 or 6 digits after `#`.                |
+| `INVALID_CHARACTER` | A character outside `0-9`, `a-f`, `A-F` appears after `#`. |
+
+## Warning codes
+
+Warnings do not fail generation; they are returned in `result.metadata.warnings`.
+All other validation codes are errors and surface as `SCALE_VALIDATION_FAILED`
+with `issues`.
+
+Every warning is `{ code, shade, message, value, limit, shades? }` with a
+plain-language `message` that includes the measured number and the limit:
+
+| Code                 | `shade`                      | `shades`                                | `value` / `limit`              | Message example                                                                                                                     |
+| -------------------- | ---------------------------- | --------------------------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `MIN_LIGHTNESS_STEP` | the darker shade of the pair | `[lighter, darker]`                     | lightness step / `0.02`        | "Shades 50 and 100 are only 0.019579 apart in lightness (minimum 0.02), so they may look nearly identical."                         |
+| `STEP_RATIO`         | `null` (scale-wide)          | `[lighter, darker]` of the largest step | normalized max/min ratio / `4` | "The largest lightness step, between shades 50 and 100, is 4.1003 times the smallest step (limit 4), so the scale may look uneven." |
+| `HUE_DRIFT`          | the drifting shade           | —                                       | hue drift in degrees / `5`     | "Shade 900 drifts 5.2 degrees in hue from your primary after rounding to HEX (limit 5)."                                            |
+
+Error-only validation codes (never appear in `metadata.warnings`):
+`STRUCTURE_INVALID`, `ANCHOR_NOT_EXACT`, `INTENDED_LIGHTNESS_ORDER`,
+`HEX_LIGHTNESS_ORDER`, `DUPLICATE_HEX`, `OUT_OF_GAMUT`,
+`HEX_ROUNDTRIP_DRIFT`, `NEUTRAL_CHROMA`, `MIN_LIGHTNESS_STEP_FLOOR`,
+`HUE_MISMATCH`, `ENDPOINT_DEVIATION`.
+
+## Versioning and golden-test policy
+
+`ALGORITHM_VERSION` (currently `1.0.0`) identifies the exact generated output.
+Any change that alters generated HEX values, primary analysis, assigned slots,
+or warnings is a breaking algorithm change:
+
+1. Bump `ALGORITHM_VERSION` in `src/adaptive-harmony/constants.ts`.
+2. Regenerate `tests/regression/golden.json` with `pnpm golden:update`
+   (`scripts/update-golden.ts`).
+3. Review the golden diff before committing; `tests/regression/golden.test.ts`
+   fails on any unexplained difference and points to these steps.
+
+See `docs/ALGORITHM.md` for the full pipeline and the audit data behind every
+constant.
+
+## Limitations
+
+- **Strict HEX input only.** `#RGB` and `#RRGGBB` are accepted; color names,
+  `rgb()`/`hsl()`/`oklch()`, CSS variables, leading/trailing whitespace, and
+  alpha channels are rejected. Invalid input is never silently corrected.
+- **Dynamic slot positioning.** The primary is placed at the shade whose anchor
+  lightness is closest to its OKLCH lightness, so `#6750A4` lands on shade `700`
+  with `shades[500] = '#9D85E7'` rather than being forced to shade `500`. The
+  assigned slot always reproduces the normalized input HEX exactly.
+- **Re-seeding is approximate.** Regenerating from a shade gives a similar but
+  not identical scale (median OKLab distance 0.02, p95 up to 0.15 between
+  corresponding shades), because the new primary sits at a different slot with
+  its own lightness/chroma profile.
+- **8-bit sRGB only.** Derived shades are gamut-fitted in sRGB and rounded to
+  `#RRGGBB`; wide-gamut display color spaces are not supported.
+- **Performance.** End-to-end `generateAdaptiveHarmony` over 100,000 seeded
+  HEX colors: mean 0.047 ms, p50 0.041 ms, p95 0.072 ms, p99 0.140 ms
+  (budget: p99 < 0.25 ms, 21,327 calls/s); a 10,000-call loop runs at
+  31,273 calls/s (0.032 ms/call). See `scripts/audit/audit-stage6-perf-report.txt`
+  for measured values.
+
+## Examples
+
+- `examples/basic.ts` — generating and inspecting a scale.
+- `examples/error-handling.ts` — handling `ColorEngineError` and using the
+  non-throwing variant.
+
+Run both with `pnpm examples`.
