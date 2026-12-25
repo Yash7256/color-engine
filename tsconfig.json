@@ -4,9 +4,8 @@
     "lib": ["ES2022"],
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "types": ["node", "vitest/globals"],
+    "types": ["node"],
 
-    /* Strict type safety */
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
@@ -17,16 +16,13 @@
     "noUnusedParameters": true,
     "forceConsistentCasingInFileNames": true,
 
+    "allowImportingTsExtensions": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-
-    /* Emit is handled by tsup; tsc is used for typechecking only */
-    "noEmit": true,
-    "declaration": true,
-    "sourceMap": true
+    "noEmit": true
   },
-  "include": ["src", "test", "vitest.config.ts", "tsup.config.ts", "eslint.config.mjs"],
+  "include": ["src", "tests", "examples", "vitest.config.ts", "vitest.heavy.config.ts"],
   "exclude": ["node_modules", "dist", "coverage"]
 }

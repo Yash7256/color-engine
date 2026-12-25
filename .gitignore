@@ -1,8 +1,15 @@
 node_modules/
 dist/
 coverage/
+.stryker-tmp/
+test-results/
+playwright-report/
+.vite/
 *.log
+*.tsbuildinfo
+*.tgz
 .DS_Store
+Thumbs.db
 .env
 .env.*
 !.env.example
