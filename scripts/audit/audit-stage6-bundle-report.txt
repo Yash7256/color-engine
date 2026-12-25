@@ -1,0 +1,9 @@
+=== Stage 6 audit: esbuild browser bundle ===
+Command: esbuild src/index.ts --bundle --minify --platform=browser --format=esm --outfile=<temp>/browser.min.js
+esbuild status: 0
+...riday\AppData\Local\Temp\dre-browser-bundle-nykzxu\browser.min.js  13.8kb
+
+Done in 15ms
+minified size: 14,157 bytes (13.83 KiB)
+gzip size: 5,692 bytes (5.56 KiB)
+Node builtin / platform-global hits: 0

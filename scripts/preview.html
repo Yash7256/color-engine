@@ -1,0 +1,2394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stage 4 final - model A scales</title>
+    <style>
+      :root {
+        --bg: #111316;
+        --fg: #f3f4f6;
+        --muted: #a1a1aa;
+        --card: #1a1d22;
+        --border: #2a2f37;
+      }
+      body.light {
+        --bg: #fafafa;
+        --fg: #18181b;
+        --muted: #52525b;
+        --card: #ffffff;
+        --border: #e4e4e7;
+      }
+      body {
+        margin: 0;
+        font:
+          14px/1.4 ui-sans-serif,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      .wrap {
+        max-width: 1680px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 22px;
+      }
+      p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        max-width: 1100px;
+      }
+      .toolbar {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+      }
+      button {
+        background: var(--card);
+        color: var(--fg);
+        border: 1px solid var(--border);
+        padding: 8px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .row {
+        margin-bottom: 14px;
+        padding: 12px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+      }
+      .label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+      }
+      .dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        display: inline-block;
+        flex: 0 0 auto;
+      }
+      .name {
+        font-weight: 700;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(11, minmax(90px, 1fr));
+        gap: 6px;
+      }
+      .swatch {
+        min-height: 74px;
+        border-radius: 10px;
+        padding: 8px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .swatch.slot {
+        outline: 2px solid #3b82f6;
+        outline-offset: 1px;
+      }
+      .shade {
+        font-size: 12px;
+        font-weight: 700;
+        opacity: 0.92;
+      }
+      .hex {
+        font-size: 11px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        opacity: 0.95;
+      }
+      @media (max-width: 1400px) {
+        .swatches {
+          grid-template-columns: repeat(6, minmax(90px, 1fr));
+        }
+      }
+      @media (max-width: 760px) {
+        .swatches {
+          grid-template-columns: repeat(3, minmax(90px, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Stage 4 final — model A scales</h1>
+      <p>
+        Model A only (weight profile + ratio cap 1.5 + dark-chroma trust damping + gamut fit). 40
+        colors × 11 shades (50–950). * marks the preserved input slot (exact HEX/OKLCH). Generated
+        locally; not opened automatically.
+      </p>
+      <div class="toolbar">
+        <button id="toggle" type="button">Toggle light / dark</button
+        ><span style="color: var(--muted)"
+          >Dark-end chroma trust: [0.10, 0.20] (smoothstep), applied to derived shades only.</span
+        >
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #6750a4"></span><span class="name">#6750A4</span
+          ><span class="meta">slot 700 · L=0.4955 C=0.1305</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #f5f3ff; color: #111111" title="#F5F3FF shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#F5F3FF</div>
+          </div>
+          <div class="swatch" style="background: #ece8ff; color: #111111" title="#ECE8FF shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#ECE8FF</div>
+          </div>
+          <div class="swatch" style="background: #ddd5ff; color: #111111" title="#DDD5FF shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#DDD5FF</div>
+          </div>
+          <div class="swatch" style="background: #cbbeff; color: #111111" title="#CBBEFF shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#CBBEFF</div>
+          </div>
+          <div class="swatch" style="background: #b4a0f8; color: #f5f5f5" title="#B4A0F8 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#B4A0F8</div>
+          </div>
+          <div class="swatch" style="background: #9d85e7; color: #f5f5f5" title="#9D85E7 shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#9D85E7</div>
+          </div>
+          <div class="swatch" style="background: #836ac9; color: #f5f5f5" title="#836AC9 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#836AC9</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #6750a4; color: #f5f5f5"
+            title="#6750A4 shade 700 (slot)"
+          >
+            <div class="shade">700*</div>
+            <div class="hex">#6750A4</div>
+          </div>
+          <div class="swatch" style="background: #473378; color: #f5f5f5" title="#473378 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#473378</div>
+          </div>
+          <div class="swatch" style="background: #29184c; color: #f5f5f5" title="#29184C shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#29184C</div>
+          </div>
+          <div class="swatch" style="background: #14082d; color: #f5f5f5" title="#14082D shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#14082D</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #635bff"></span><span class="name">#635BFF</span
+          ><span class="meta">slot 600 · L=0.5784 C=0.2346</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #f3f4ff; color: #111111" title="#F3F4FF shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#F3F4FF</div>
+          </div>
+          <div class="swatch" style="background: #e6eaff; color: #111111" title="#E6EAFF shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#E6EAFF</div>
+          </div>
+          <div class="swatch" style="background: #d2d8ff; color: #111111" title="#D2D8FF shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#D2D8FF</div>
+          </div>
+          <div class="swatch" style="background: #bac2ff; color: #111111" title="#BAC2FF shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#BAC2FF</div>
+          </div>
+          <div class="swatch" style="background: #9ba4ff; color: #f5f5f5" title="#9BA4FF shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#9BA4FF</div>
+          </div>
+          <div class="swatch" style="background: #7f85ff; color: #f5f5f5" title="#7F85FF shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#7F85FF</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #635bff; color: #f5f5f5"
+            title="#635BFF shade 600 (slot)"
+          >
+            <div class="shade">600*</div>
+            <div class="hex">#635BFF</div>
+          </div>
+          <div class="swatch" style="background: #4b3ed2; color: #f5f5f5" title="#4B3ED2 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#4B3ED2</div>
+          </div>
+          <div class="swatch" style="background: #33219e; color: #f5f5f5" title="#33219E shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#33219E</div>
+          </div>
+          <div class="swatch" style="background: #1c056a; color: #f5f5f5" title="#1C056A shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#1C056A</div>
+          </div>
+          <div class="swatch" style="background: #0d0040; color: #f5f5f5" title="#0D0040 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#0D0040</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #1db954"></span><span class="name">#1DB954</span
+          ><span class="meta">slot 500 · L=0.6888 C=0.1870</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #e9fbeb; color: #111111" title="#E9FBEB shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#E9FBEB</div>
+          </div>
+          <div class="swatch" style="background: #d3f7d8; color: #111111" title="#D3F7D8 shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#D3F7D8</div>
+          </div>
+          <div class="swatch" style="background: #b1eebb; color: #111111" title="#B1EEBB shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#B1EEBB</div>
+          </div>
+          <div class="swatch" style="background: #8ae29b; color: #111111" title="#8AE29B shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#8AE29B</div>
+          </div>
+          <div class="swatch" style="background: #59ce75; color: #111111" title="#59CE75 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#59CE75</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #1db954; color: #f5f5f5"
+            title="#1DB954 shade 500 (slot)"
+          >
+            <div class="shade">500*</div>
+            <div class="hex">#1DB954</div>
+          </div>
+          <div class="swatch" style="background: #009940; color: #f5f5f5" title="#009940 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#009940</div>
+          </div>
+          <div class="swatch" style="background: #007530; color: #f5f5f5" title="#007530 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#007530</div>
+          </div>
+          <div class="swatch" style="background: #00501e; color: #f5f5f5" title="#00501E shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#00501E</div>
+          </div>
+          <div class="swatch" style="background: #002e0e; color: #f5f5f5" title="#002E0E shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#002E0E</div>
+          </div>
+          <div class="swatch" style="background: #001705; color: #f5f5f5" title="#001705 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#001705</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #1877f2"></span><span class="name">#1877F2</span
+          ><span class="meta">slot 600 · L=0.5891 C=0.2029</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #eff6ff; color: #111111" title="#EFF6FF shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#EFF6FF</div>
+          </div>
+          <div class="swatch" style="background: #e0ecff; color: #111111" title="#E0ECFF shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#E0ECFF</div>
+          </div>
+          <div class="swatch" style="background: #c6ddff; color: #111111" title="#C6DDFF shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#C6DDFF</div>
+          </div>
+          <div class="swatch" style="background: #a7cbff; color: #111111" title="#A7CBFF shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#A7CBFF</div>
+          </div>
+          <div class="swatch" style="background: #7cb1ff; color: #f5f5f5" title="#7CB1FF shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#7CB1FF</div>
+          </div>
+          <div class="swatch" style="background: #4d96ff; color: #f5f5f5" title="#4D96FF shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#4D96FF</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #1877f2; color: #f5f5f5"
+            title="#1877F2 shade 600 (slot)"
+          >
+            <div class="shade">600*</div>
+            <div class="hex">#1877F2</div>
+          </div>
+          <div class="swatch" style="background: #0059c2; color: #f5f5f5" title="#0059C2 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#0059C2</div>
+          </div>
+          <div class="swatch" style="background: #003c88; color: #f5f5f5" title="#003C88 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#003C88</div>
+          </div>
+          <div class="swatch" style="background: #002252; color: #f5f5f5" title="#002252 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#002252</div>
+          </div>
+          <div class="swatch" style="background: #00102e; color: #f5f5f5" title="#00102E shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#00102E</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #4285f4"></span><span class="name">#4285F4</span
+          ><span class="meta">slot 500 · L=0.6304 C=0.1800</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #f0f6ff; color: #111111" title="#F0F6FF shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#F0F6FF</div>
+          </div>
+          <div class="swatch" style="background: #deebff; color: #111111" title="#DEEBFF shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#DEEBFF</div>
+          </div>
+          <div class="swatch" style="background: #c1d9ff; color: #111111" title="#C1D9FF shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#C1D9FF</div>
+          </div>
+          <div class="swatch" style="background: #9ec3ff; color: #111111" title="#9EC3FF shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#9EC3FF</div>
+          </div>
+          <div class="swatch" style="background: #6da4ff; color: #f5f5f5" title="#6DA4FF shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#6DA4FF</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #4285f4; color: #f5f5f5"
+            title="#4285F4 shade 500 (slot)"
+          >
+            <div class="shade">500*</div>
+            <div class="hex">#4285F4</div>
+          </div>
+          <div class="swatch" style="background: #286bd7; color: #f5f5f5" title="#286BD7 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#286BD7</div>
+          </div>
+          <div class="swatch" style="background: #1350b1; color: #f5f5f5" title="#1350B1 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#1350B1</div>
+          </div>
+          <div class="swatch" style="background: #003585; color: #f5f5f5" title="#003585 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#003585</div>
+          </div>
+          <div class="swatch" style="background: #001e53; color: #f5f5f5" title="#001E53 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#001E53</div>
+          </div>
+          <div class="swatch" style="background: #000f31; color: #f5f5f5" title="#000F31 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#000F31</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #ff0000"></span><span class="name">#FF0000</span
+          ><span class="meta">slot 500 · L=0.6280 C=0.2577</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #fff2ef; color: #111111" title="#FFF2EF shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#FFF2EF</div>
+          </div>
+          <div class="swatch" style="background: #ffe2dd; color: #111111" title="#FFE2DD shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#FFE2DD</div>
+          </div>
+          <div class="swatch" style="background: #ffc8bf; color: #111111" title="#FFC8BF shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#FFC8BF</div>
+          </div>
+          <div class="swatch" style="background: #ffa699; color: #111111" title="#FFA699 shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#FFA699</div>
+          </div>
+          <div class="swatch" style="background: #ff7261; color: #f5f5f5" title="#FF7261 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#FF7261</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #ff0000; color: #f5f5f5"
+            title="#FF0000 shade 500 (slot)"
+          >
+            <div class="shade">500*</div>
+            <div class="hex">#FF0000</div>
+          </div>
+          <div class="swatch" style="background: #d40000; color: #f5f5f5" title="#D40000 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#D40000</div>
+          </div>
+          <div class="swatch" style="background: #a50000; color: #f5f5f5" title="#A50000 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#A50000</div>
+          </div>
+          <div class="swatch" style="background: #750000; color: #f5f5f5" title="#750000 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#750000</div>
+          </div>
+          <div class="swatch" style="background: #480000; color: #f5f5f5" title="#480000 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#480000</div>
+          </div>
+          <div class="swatch" style="background: #2a0000; color: #f5f5f5" title="#2A0000 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#2A0000</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #00ff00"></span><span class="name">#00FF00</span
+          ><span class="meta">slot 200 · L=0.8664 C=0.2948</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #e1ffde; color: #111111" title="#E1FFDE shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#E1FFDE</div>
+          </div>
+          <div class="swatch" style="background: #b4ffad; color: #111111" title="#B4FFAD shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#B4FFAD</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #00ff00; color: #111111"
+            title="#00FF00 shade 200 (slot)"
+          >
+            <div class="shade">200*</div>
+            <div class="hex">#00FF00</div>
+          </div>
+          <div class="swatch" style="background: #00e900; color: #111111" title="#00E900 shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#00E900</div>
+          </div>
+          <div class="swatch" style="background: #00cc00; color: #f5f5f5" title="#00CC00 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#00CC00</div>
+          </div>
+          <div class="swatch" style="background: #00af00; color: #f5f5f5" title="#00AF00 shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#00AF00</div>
+          </div>
+          <div class="swatch" style="background: #009000; color: #f5f5f5" title="#009000 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#009000</div>
+          </div>
+          <div class="swatch" style="background: #006f00; color: #f5f5f5" title="#006F00 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#006F00</div>
+          </div>
+          <div class="swatch" style="background: #004d00; color: #f5f5f5" title="#004D00 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#004D00</div>
+          </div>
+          <div class="swatch" style="background: #002d00; color: #f5f5f5" title="#002D00 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#002D00</div>
+          </div>
+          <div class="swatch" style="background: #001800; color: #f5f5f5" title="#001800 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#001800</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #0000ff"></span><span class="name">#0000FF</span
+          ><span class="meta">slot 700 · L=0.4520 C=0.3132</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #f0f5ff; color: #111111" title="#F0F5FF shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#F0F5FF</div>
+          </div>
+          <div class="swatch" style="background: #e1ebff; color: #111111" title="#E1EBFF shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#E1EBFF</div>
+          </div>
+          <div class="swatch" style="background: #c7daff; color: #111111" title="#C7DAFF shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#C7DAFF</div>
+          </div>
+          <div class="swatch" style="background: #a8c5ff; color: #111111" title="#A8C5FF shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#A8C5FF</div>
+          </div>
+          <div class="swatch" style="background: #7ea8ff; color: #f5f5f5" title="#7EA8FF shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#7EA8FF</div>
+          </div>
+          <div class="swatch" style="background: #5589ff; color: #f5f5f5" title="#5589FF shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#5589FF</div>
+          </div>
+          <div class="swatch" style="background: #2460ff; color: #f5f5f5" title="#2460FF shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#2460FF</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #0000ff; color: #f5f5f5"
+            title="#0000FF shade 700 (slot)"
+          >
+            <div class="shade">700*</div>
+            <div class="hex">#0000FF</div>
+          </div>
+          <div class="swatch" style="background: #0020a4; color: #f5f5f5" title="#0020A4 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#0020A4</div>
+          </div>
+          <div class="swatch" style="background: #001068; color: #f5f5f5" title="#001068 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#001068</div>
+          </div>
+          <div class="swatch" style="background: #00063f; color: #f5f5f5" title="#00063F shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#00063F</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #ffff00"></span><span class="name">#FFFF00</span
+          ><span class="meta">slot 50 · L=0.9680 C=0.2110</span>
+        </div>
+        <div class="swatches">
+          <div
+            class="swatch slot"
+            style="background: #ffff00; color: #111111"
+            title="#FFFF00 shade 50 (slot)"
+          >
+            <div class="shade">50*</div>
+            <div class="hex">#FFFF00</div>
+          </div>
+          <div class="swatch" style="background: #f5f500; color: #111111" title="#F5F500 shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#F5F500</div>
+          </div>
+          <div class="swatch" style="background: #e4e400; color: #111111" title="#E4E400 shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#E4E400</div>
+          </div>
+          <div class="swatch" style="background: #cfcf00; color: #111111" title="#CFCF00 shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#CFCF00</div>
+          </div>
+          <div class="swatch" style="background: #b5b500; color: #f5f5f5" title="#B5B500 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#B5B500</div>
+          </div>
+          <div class="swatch" style="background: #9b9b00; color: #f5f5f5" title="#9B9B00 shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#9B9B00</div>
+          </div>
+          <div class="swatch" style="background: #7f7f00; color: #f5f5f5" title="#7F7F00 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#7F7F00</div>
+          </div>
+          <div class="swatch" style="background: #626200; color: #f5f5f5" title="#626200 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#626200</div>
+          </div>
+          <div class="swatch" style="background: #434300; color: #f5f5f5" title="#434300 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#434300</div>
+          </div>
+          <div class="swatch" style="background: #262600; color: #f5f5f5" title="#262600 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#262600</div>
+          </div>
+          <div class="swatch" style="background: #131300; color: #f5f5f5" title="#131300 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#131300</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #ff7a00"></span><span class="name">#FF7A00</span
+          ><span class="meta">slot 400 · L=0.7230 C=0.1897</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #fff2eb; color: #111111" title="#FFF2EB shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#FFF2EB</div>
+          </div>
+          <div class="swatch" style="background: #ffe4d5; color: #111111" title="#FFE4D5 shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#FFE4D5</div>
+          </div>
+          <div class="swatch" style="background: #ffcbae; color: #111111" title="#FFCBAE shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#FFCBAE</div>
+          </div>
+          <div class="swatch" style="background: #ffab7a; color: #111111" title="#FFAB7A shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#FFAB7A</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #ff7a00; color: #f5f5f5"
+            title="#FF7A00 shade 400 (slot)"
+          >
+            <div class="shade">400*</div>
+            <div class="hex">#FF7A00</div>
+          </div>
+          <div class="swatch" style="background: #dc6800; color: #f5f5f5" title="#DC6800 shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#DC6800</div>
+          </div>
+          <div class="swatch" style="background: #b65500; color: #f5f5f5" title="#B65500 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#B65500</div>
+          </div>
+          <div class="swatch" style="background: #8d4000; color: #f5f5f5" title="#8D4000 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#8D4000</div>
+          </div>
+          <div class="swatch" style="background: #632b00; color: #f5f5f5" title="#632B00 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#632B00</div>
+          </div>
+          <div class="swatch" style="background: #3c1700; color: #f5f5f5" title="#3C1700 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#3C1700</div>
+          </div>
+          <div class="swatch" style="background: #210a00; color: #f5f5f5" title="#210A00 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#210A00</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #ef4444"></span><span class="name">#EF4444</span
+          ><span class="meta">slot 500 · L=0.6368 C=0.2078</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #fff2f0; color: #111111" title="#FFF2F0 shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#FFF2F0</div>
+          </div>
+          <div class="swatch" style="background: #ffe2df; color: #111111" title="#FFE2DF shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#FFE2DF</div>
+          </div>
+          <div class="swatch" style="background: #ffc9c3; color: #111111" title="#FFC9C3 shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#FFC9C3</div>
+          </div>
+          <div class="swatch" style="background: #ffa8a0; color: #111111" title="#FFA8A0 shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#FFA8A0</div>
+          </div>
+          <div class="swatch" style="background: #ff756e; color: #f5f5f5" title="#FF756E shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#FF756E</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #ef4444; color: #f5f5f5"
+            title="#EF4444 shade 500 (slot)"
+          >
+            <div class="shade">500*</div>
+            <div class="hex">#EF4444</div>
+          </div>
+          <div class="swatch" style="background: #d0202a; color: #f5f5f5" title="#D0202A shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#D0202A</div>
+          </div>
+          <div class="swatch" style="background: #a70017; color: #f5f5f5" title="#A70017 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#A70017</div>
+          </div>
+          <div class="swatch" style="background: #76000d; color: #f5f5f5" title="#76000D shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#76000D</div>
+          </div>
+          <div class="swatch" style="background: #490005; color: #f5f5f5" title="#490005 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#490005</div>
+          </div>
+          <div class="swatch" style="background: #2a0002; color: #f5f5f5" title="#2A0002 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#2A0002</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #f97316"></span><span class="name">#F97316</span
+          ><span class="meta">slot 500 · L=0.7049 C=0.1867</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #fff2ec; color: #111111" title="#FFF2EC shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#FFF2EC</div>
+          </div>
+          <div class="swatch" style="background: #ffe7db; color: #111111" title="#FFE7DB shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#FFE7DB</div>
+          </div>
+          <div class="swatch" style="background: #ffd3be; color: #111111" title="#FFD3BE shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#FFD3BE</div>
+          </div>
+          <div class="swatch" style="background: #ffbb99; color: #111111" title="#FFBB99 shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#FFBB99</div>
+          </div>
+          <div class="swatch" style="background: #ff9761; color: #f5f5f5" title="#FF9761 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#FF9761</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #f97316; color: #f5f5f5"
+            title="#F97316 shade 500 (slot)"
+          >
+            <div class="shade">500*</div>
+            <div class="hex">#F97316</div>
+          </div>
+          <div class="swatch" style="background: #cf5b00; color: #f5f5f5" title="#CF5B00 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#CF5B00</div>
+          </div>
+          <div class="swatch" style="background: #a04500; color: #f5f5f5" title="#A04500 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#A04500</div>
+          </div>
+          <div class="swatch" style="background: #6e2d00; color: #f5f5f5" title="#6E2D00 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#6E2D00</div>
+          </div>
+          <div class="swatch" style="background: #401700; color: #f5f5f5" title="#401700 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#401700</div>
+          </div>
+          <div class="swatch" style="background: #220900; color: #f5f5f5" title="#220900 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#220900</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #f59e0b"></span><span class="name">#F59E0B</span
+          ><span class="meta">slot 400 · L=0.7686 C=0.1647</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #fff3e6; color: #111111" title="#FFF3E6 shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#FFF3E6</div>
+          </div>
+          <div class="swatch" style="background: #ffe8ce; color: #111111" title="#FFE8CE shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#FFE8CE</div>
+          </div>
+          <div class="swatch" style="background: #ffd5a5; color: #111111" title="#FFD5A5 shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#FFD5A5</div>
+          </div>
+          <div class="swatch" style="background: #ffbc6b; color: #111111" title="#FFBC6B shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#FFBC6B</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #f59e0b; color: #f5f5f5"
+            title="#F59E0B shade 400 (slot)"
+          >
+            <div class="shade">400*</div>
+            <div class="hex">#F59E0B</div>
+          </div>
+          <div class="swatch" style="background: #d38700; color: #f5f5f5" title="#D38700 shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#D38700</div>
+          </div>
+          <div class="swatch" style="background: #ae6e00; color: #f5f5f5" title="#AE6E00 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#AE6E00</div>
+          </div>
+          <div class="swatch" style="background: #865400; color: #f5f5f5" title="#865400 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#865400</div>
+          </div>
+          <div class="swatch" style="background: #5c3800; color: #f5f5f5" title="#5C3800 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#5C3800</div>
+          </div>
+          <div class="swatch" style="background: #361f00; color: #f5f5f5" title="#361F00 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#361F00</div>
+          </div>
+          <div class="swatch" style="background: #1c0e00; color: #f5f5f5" title="#1C0E00 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#1C0E00</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #84cc16"></span><span class="name">#84CC16</span
+          ><span class="meta">slot 400 · L=0.7681 C=0.2044</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #edfae2; color: #111111" title="#EDFAE2 shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#EDFAE2</div>
+          </div>
+          <div class="swatch" style="background: #dcf6c6; color: #111111" title="#DCF6C6 shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#DCF6C6</div>
+          </div>
+          <div class="swatch" style="background: #c2ed9b; color: #111111" title="#C2ED9B shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#C2ED9B</div>
+          </div>
+          <div class="swatch" style="background: #a5e068; color: #111111" title="#A5E068 shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#A5E068</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #84cc16; color: #111111"
+            title="#84CC16 shade 400 (slot)"
+          >
+            <div class="shade">400*</div>
+            <div class="hex">#84CC16</div>
+          </div>
+          <div class="swatch" style="background: #70b000; color: #f5f5f5" title="#70B000 shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#70B000</div>
+          </div>
+          <div class="swatch" style="background: #5b9000; color: #f5f5f5" title="#5B9000 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#5B9000</div>
+          </div>
+          <div class="swatch" style="background: #446e00; color: #f5f5f5" title="#446E00 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#446E00</div>
+          </div>
+          <div class="swatch" style="background: #2d4b00; color: #f5f5f5" title="#2D4B00 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#2D4B00</div>
+          </div>
+          <div class="swatch" style="background: #182b00; color: #f5f5f5" title="#182B00 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#182B00</div>
+          </div>
+          <div class="swatch" style="background: #0a1600; color: #f5f5f5" title="#0A1600 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#0A1600</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #22c55e"></span><span class="name">#22C55E</span
+          ><span class="meta">slot 400 · L=0.7227 C=0.1920</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #e7fcea; color: #111111" title="#E7FCEA shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#E7FCEA</div>
+          </div>
+          <div class="swatch" style="background: #ccf7d3; color: #111111" title="#CCF7D3 shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#CCF7D3</div>
+          </div>
+          <div class="swatch" style="background: #a3ecb1; color: #111111" title="#A3ECB1 shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#A3ECB1</div>
+          </div>
+          <div class="swatch" style="background: #72dd8b; color: #111111" title="#72DD8B shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#72DD8B</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #22c55e; color: #f5f5f5"
+            title="#22C55E shade 400 (slot)"
+          >
+            <div class="shade">400*</div>
+            <div class="hex">#22C55E</div>
+          </div>
+          <div class="swatch" style="background: #00ab4c; color: #f5f5f5" title="#00AB4C shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#00AB4C</div>
+          </div>
+          <div class="swatch" style="background: #008d3d; color: #f5f5f5" title="#008D3D shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#008D3D</div>
+          </div>
+          <div class="swatch" style="background: #006d2e; color: #f5f5f5" title="#006D2E shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#006D2E</div>
+          </div>
+          <div class="swatch" style="background: #004b1d; color: #f5f5f5" title="#004B1D shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#004B1D</div>
+          </div>
+          <div class="swatch" style="background: #002c0e; color: #f5f5f5" title="#002C0E shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#002C0E</div>
+          </div>
+          <div class="swatch" style="background: #001705; color: #f5f5f5" title="#001705 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#001705</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #10b981"></span><span class="name">#10B981</span
+          ><span class="meta">slot 500 · L=0.6959 C=0.1491</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #e9faf1; color: #111111" title="#E9FAF1 shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#E9FAF1</div>
+          </div>
+          <div class="swatch" style="background: #d2f6e3; color: #111111" title="#D2F6E3 shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#D2F6E3</div>
+          </div>
+          <div class="swatch" style="background: #b0edce; color: #111111" title="#B0EDCE shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#B0EDCE</div>
+          </div>
+          <div class="swatch" style="background: #89e1b7; color: #111111" title="#89E1B7 shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#89E1B7</div>
+          </div>
+          <div class="swatch" style="background: #57ce9b; color: #111111" title="#57CE9B shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#57CE9B</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #10b981; color: #f5f5f5"
+            title="#10B981 shade 500 (slot)"
+          >
+            <div class="shade">500*</div>
+            <div class="hex">#10B981</div>
+          </div>
+          <div class="swatch" style="background: #009869; color: #f5f5f5" title="#009869 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#009869</div>
+          </div>
+          <div class="swatch" style="background: #00754f; color: #f5f5f5" title="#00754F shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#00754F</div>
+          </div>
+          <div class="swatch" style="background: #005035; color: #f5f5f5" title="#005035 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#005035</div>
+          </div>
+          <div class="swatch" style="background: #002d1c; color: #f5f5f5" title="#002D1C shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#002D1C</div>
+          </div>
+          <div class="swatch" style="background: #00170c; color: #f5f5f5" title="#00170C shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#00170C</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #14b8a6"></span><span class="name">#14B8A6</span
+          ><span class="meta">slot 500 · L=0.7038 C=0.1230</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #e8f9f6; color: #111111" title="#E8F9F6 shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#E8F9F6</div>
+          </div>
+          <div class="swatch" style="background: #d2f5ee; color: #111111" title="#D2F5EE shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#D2F5EE</div>
+          </div>
+          <div class="swatch" style="background: #b1ece1; color: #111111" title="#B1ECE1 shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#B1ECE1</div>
+          </div>
+          <div class="swatch" style="background: #89dfd1; color: #111111" title="#89DFD1 shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#89DFD1</div>
+          </div>
+          <div class="swatch" style="background: #58ccbb; color: #111111" title="#58CCBB shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#58CCBB</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #14b8a6; color: #f5f5f5"
+            title="#14B8A6 shade 500 (slot)"
+          >
+            <div class="shade">500*</div>
+            <div class="hex">#14B8A6</div>
+          </div>
+          <div class="swatch" style="background: #009788; color: #f5f5f5" title="#009788 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#009788</div>
+          </div>
+          <div class="swatch" style="background: #007468; color: #f5f5f5" title="#007468 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#007468</div>
+          </div>
+          <div class="swatch" style="background: #004f46; color: #f5f5f5" title="#004F46 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#004F46</div>
+          </div>
+          <div class="swatch" style="background: #002d27; color: #f5f5f5" title="#002D27 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#002D27</div>
+          </div>
+          <div class="swatch" style="background: #001613; color: #f5f5f5" title="#001613 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#001613</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #06b6d4"></span><span class="name">#06B6D4</span
+          ><span class="meta">slot 400 · L=0.7148 C=0.1257</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #e6f9fe; color: #111111" title="#E6F9FE shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#E6F9FE</div>
+          </div>
+          <div class="swatch" style="background: #caf2fc; color: #111111" title="#CAF2FC shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#CAF2FC</div>
+          </div>
+          <div class="swatch" style="background: #a0e3f4; color: #111111" title="#A0E3F4 shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#A0E3F4</div>
+          </div>
+          <div class="swatch" style="background: #6cd1e9; color: #111111" title="#6CD1E9 shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#6CD1E9</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #06b6d4; color: #f5f5f5"
+            title="#06B6D4 shade 400 (slot)"
+          >
+            <div class="shade">400*</div>
+            <div class="hex">#06B6D4</div>
+          </div>
+          <div class="swatch" style="background: #009db7; color: #f5f5f5" title="#009DB7 shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#009DB7</div>
+          </div>
+          <div class="swatch" style="background: #008197; color: #f5f5f5" title="#008197 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#008197</div>
+          </div>
+          <div class="swatch" style="background: #006375; color: #f5f5f5" title="#006375 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#006375</div>
+          </div>
+          <div class="swatch" style="background: #004551; color: #f5f5f5" title="#004551 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#004551</div>
+          </div>
+          <div class="swatch" style="background: #002830; color: #f5f5f5" title="#002830 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#002830</div>
+          </div>
+          <div class="swatch" style="background: #00151a; color: #f5f5f5" title="#00151A shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#00151A</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #0ea5e9"></span><span class="name">#0EA5E9</span
+          ><span class="meta">slot 500 · L=0.6847 C=0.1479</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #ebf7ff; color: #111111" title="#EBF7FF shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#EBF7FF</div>
+          </div>
+          <div class="swatch" style="background: #d9efff; color: #111111" title="#D9EFFF shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#D9EFFF</div>
+          </div>
+          <div class="swatch" style="background: #b8e3ff; color: #111111" title="#B8E3FF shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#B8E3FF</div>
+          </div>
+          <div class="swatch" style="background: #8ed3ff; color: #111111" title="#8ED3FF shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#8ED3FF</div>
+          </div>
+          <div class="swatch" style="background: #53bdf9; color: #111111" title="#53BDF9 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#53BDF9</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #0ea5e9; color: #f5f5f5"
+            title="#0EA5E9 shade 500 (slot)"
+          >
+            <div class="shade">500*</div>
+            <div class="hex">#0EA5E9</div>
+          </div>
+          <div class="swatch" style="background: #0087c1; color: #f5f5f5" title="#0087C1 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#0087C1</div>
+          </div>
+          <div class="swatch" style="background: #006895; color: #f5f5f5" title="#006895 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#006895</div>
+          </div>
+          <div class="swatch" style="background: #004767; color: #f5f5f5" title="#004767 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#004767</div>
+          </div>
+          <div class="swatch" style="background: #00283d; color: #f5f5f5" title="#00283D shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#00283D</div>
+          </div>
+          <div class="swatch" style="background: #001421; color: #f5f5f5" title="#001421 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#001421</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #3b82f6"></span><span class="name">#3B82F6</span
+          ><span class="meta">slot 600 · L=0.6231 C=0.1880</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #f0f6ff; color: #111111" title="#F0F6FF shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#F0F6FF</div>
+          </div>
+          <div class="swatch" style="background: #e2edff; color: #111111" title="#E2EDFF shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#E2EDFF</div>
+          </div>
+          <div class="swatch" style="background: #cbdfff; color: #111111" title="#CBDFFF shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#CBDFFF</div>
+          </div>
+          <div class="swatch" style="background: #afceff; color: #111111" title="#AFCEFF shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#AFCEFF</div>
+          </div>
+          <div class="swatch" style="background: #8ab6ff; color: #111111" title="#8AB6FF shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#8AB6FF</div>
+          </div>
+          <div class="swatch" style="background: #639eff; color: #f5f5f5" title="#639EFF shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#639EFF</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #3b82f6; color: #f5f5f5"
+            title="#3B82F6 shade 600 (slot)"
+          >
+            <div class="shade">600*</div>
+            <div class="hex">#3B82F6</div>
+          </div>
+          <div class="swatch" style="background: #2161c8; color: #f5f5f5" title="#2161C8 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#2161C8</div>
+          </div>
+          <div class="swatch" style="background: #063f94; color: #f5f5f5" title="#063F94 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#063F94</div>
+          </div>
+          <div class="swatch" style="background: #00215a; color: #f5f5f5" title="#00215A shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#00215A</div>
+          </div>
+          <div class="swatch" style="background: #000f31; color: #f5f5f5" title="#000F31 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#000F31</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #6366f1"></span><span class="name">#6366F1</span
+          ><span class="meta">slot 600 · L=0.5854 C=0.2041</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #f2f4ff; color: #111111" title="#F2F4FF shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#F2F4FF</div>
+          </div>
+          <div class="swatch" style="background: #e6eaff; color: #111111" title="#E6EAFF shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#E6EAFF</div>
+          </div>
+          <div class="swatch" style="background: #d2d9ff; color: #111111" title="#D2D9FF shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#D2D9FF</div>
+          </div>
+          <div class="swatch" style="background: #bac4ff; color: #111111" title="#BAC4FF shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#BAC4FF</div>
+          </div>
+          <div class="swatch" style="background: #9ba7ff; color: #f5f5f5" title="#9BA7FF shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#9BA7FF</div>
+          </div>
+          <div class="swatch" style="background: #7e88ff; color: #f5f5f5" title="#7E88FF shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#7E88FF</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #6366f1; color: #f5f5f5"
+            title="#6366F1 shade 600 (slot)"
+          >
+            <div class="shade">600*</div>
+            <div class="hex">#6366F1</div>
+          </div>
+          <div class="swatch" style="background: #4a49c5; color: #f5f5f5" title="#4A49C5 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#4A49C5</div>
+          </div>
+          <div class="swatch" style="background: #312c94; color: #f5f5f5" title="#312C94 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#312C94</div>
+          </div>
+          <div class="swatch" style="background: #1a1162; color: #f5f5f5" title="#1A1162 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#1A1162</div>
+          </div>
+          <div class="swatch" style="background: #0c033d; color: #f5f5f5" title="#0C033D shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#0C033D</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #8b5cf6"></span><span class="name">#8B5CF6</span
+          ><span class="meta">slot 600 · L=0.6056 C=0.2189</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #f5f3ff; color: #111111" title="#F5F3FF shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#F5F3FF</div>
+          </div>
+          <div class="swatch" style="background: #ece9ff; color: #111111" title="#ECE9FF shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#ECE9FF</div>
+          </div>
+          <div class="swatch" style="background: #ddd6ff; color: #111111" title="#DDD6FF shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#DDD6FF</div>
+          </div>
+          <div class="swatch" style="background: #ccc0ff; color: #111111" title="#CCC0FF shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#CCC0FF</div>
+          </div>
+          <div class="swatch" style="background: #b5a2ff; color: #f5f5f5" title="#B5A2FF shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#B5A2FF</div>
+          </div>
+          <div class="swatch" style="background: #a181ff; color: #f5f5f5" title="#A181FF shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#A181FF</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #8b5cf6; color: #f5f5f5"
+            title="#8B5CF6 shade 600 (slot)"
+          >
+            <div class="shade">600*</div>
+            <div class="hex">#8B5CF6</div>
+          </div>
+          <div class="swatch" style="background: #6c3ec8; color: #f5f5f5" title="#6C3EC8 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#6C3EC8</div>
+          </div>
+          <div class="swatch" style="background: #4b2095; color: #f5f5f5" title="#4B2095 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#4B2095</div>
+          </div>
+          <div class="swatch" style="background: #2c0362; color: #f5f5f5" title="#2C0362 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#2C0362</div>
+          </div>
+          <div class="swatch" style="background: #160038; color: #f5f5f5" title="#160038 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#160038</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #a855f7"></span><span class="name">#A855F7</span
+          ><span class="meta">slot 500 · L=0.6268 C=0.2325</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #f7f2ff; color: #111111" title="#F7F2FF shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#F7F2FF</div>
+          </div>
+          <div class="swatch" style="background: #efe4ff; color: #111111" title="#EFE4FF shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#EFE4FF</div>
+          </div>
+          <div class="swatch" style="background: #e1ccff; color: #111111" title="#E1CCFF shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#E1CCFF</div>
+          </div>
+          <div class="swatch" style="background: #d1aeff; color: #111111" title="#D1AEFF shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#D1AEFF</div>
+          </div>
+          <div class="swatch" style="background: #bd83ff; color: #f5f5f5" title="#BD83FF shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#BD83FF</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #a855f7; color: #f5f5f5"
+            title="#A855F7 shade 500 (slot)"
+          >
+            <div class="shade">500*</div>
+            <div class="hex">#A855F7</div>
+          </div>
+          <div class="swatch" style="background: #8f38da; color: #f5f5f5" title="#8F38DA shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#8F38DA</div>
+          </div>
+          <div class="swatch" style="background: #721db3; color: #f5f5f5" title="#721DB3 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#721DB3</div>
+          </div>
+          <div class="swatch" style="background: #520087; color: #f5f5f5" title="#520087 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#520087</div>
+          </div>
+          <div class="swatch" style="background: #310054; color: #f5f5f5" title="#310054 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#310054</div>
+          </div>
+          <div class="swatch" style="background: #1b0032; color: #f5f5f5" title="#1B0032 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#1B0032</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #d946ef"></span><span class="name">#D946EF</span
+          ><span class="meta">slot 500 · L=0.6668 C=0.2591</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #fdf0ff; color: #111111" title="#FDF0FF shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#FDF0FF</div>
+          </div>
+          <div class="swatch" style="background: #fbe1ff; color: #111111" title="#FBE1FF shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#FBE1FF</div>
+          </div>
+          <div class="swatch" style="background: #f8c7ff; color: #111111" title="#F8C7FF shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#F8C7FF</div>
+          </div>
+          <div class="swatch" style="background: #f3a5ff; color: #111111" title="#F3A5FF shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#F3A5FF</div>
+          </div>
+          <div class="swatch" style="background: #ec73ff; color: #f5f5f5" title="#EC73FF shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#EC73FF</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #d946ef; color: #f5f5f5"
+            title="#D946EF shade 500 (slot)"
+          >
+            <div class="shade">500*</div>
+            <div class="hex">#D946EF</div>
+          </div>
+          <div class="swatch" style="background: #bb1dd0; color: #f5f5f5" title="#BB1DD0 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#BB1DD0</div>
+          </div>
+          <div class="swatch" style="background: #9300a5; color: #f5f5f5" title="#9300A5 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#9300A5</div>
+          </div>
+          <div class="swatch" style="background: #660074; color: #f5f5f5" title="#660074 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#660074</div>
+          </div>
+          <div class="swatch" style="background: #3d0046; color: #f5f5f5" title="#3D0046 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#3D0046</div>
+          </div>
+          <div class="swatch" style="background: #210027; color: #f5f5f5" title="#210027 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#210027</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #ec4899"></span><span class="name">#EC4899</span
+          ><span class="meta">slot 500 · L=0.6559 C=0.2118</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #fff1f6; color: #111111" title="#FFF1F6 shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#FFF1F6</div>
+          </div>
+          <div class="swatch" style="background: #ffe2ec; color: #111111" title="#FFE2EC shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#FFE2EC</div>
+          </div>
+          <div class="swatch" style="background: #ffc8dc; color: #111111" title="#FFC8DC shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#FFC8DC</div>
+          </div>
+          <div class="swatch" style="background: #ffa6ca; color: #111111" title="#FFA6CA shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#FFA6CA</div>
+          </div>
+          <div class="swatch" style="background: #ff73b2; color: #f5f5f5" title="#FF73B2 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#FF73B2</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #ec4899; color: #f5f5f5"
+            title="#EC4899 shade 500 (slot)"
+          >
+            <div class="shade">500*</div>
+            <div class="hex">#EC4899</div>
+          </div>
+          <div class="swatch" style="background: #cd257f; color: #f5f5f5" title="#CD257F shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#CD257F</div>
+          </div>
+          <div class="swatch" style="background: #a50062; color: #f5f5f5" title="#A50062 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#A50062</div>
+          </div>
+          <div class="swatch" style="background: #740043; color: #f5f5f5" title="#740043 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#740043</div>
+          </div>
+          <div class="swatch" style="background: #460027; color: #f5f5f5" title="#460027 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#460027</div>
+          </div>
+          <div class="swatch" style="background: #280014; color: #f5f5f5" title="#280014 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#280014</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #f43f5e"></span><span class="name">#F43F5E</span
+          ><span class="meta">slot 500 · L=0.6450 C=0.2154</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #fff1f2; color: #111111" title="#FFF1F2 shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#FFF1F2</div>
+          </div>
+          <div class="swatch" style="background: #ffe2e3; color: #111111" title="#FFE2E3 shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#FFE2E3</div>
+          </div>
+          <div class="swatch" style="background: #ffc9ca; color: #111111" title="#FFC9CA shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#FFC9CA</div>
+          </div>
+          <div class="swatch" style="background: #ffa8ac; color: #111111" title="#FFA8AC shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#FFA8AC</div>
+          </div>
+          <div class="swatch" style="background: #ff7683; color: #f5f5f5" title="#FF7683 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#FF7683</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #f43f5e; color: #f5f5f5"
+            title="#F43F5E shade 500 (slot)"
+          >
+            <div class="shade">500*</div>
+            <div class="hex">#F43F5E</div>
+          </div>
+          <div class="swatch" style="background: #d51546; color: #f5f5f5" title="#D51546 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#D51546</div>
+          </div>
+          <div class="swatch" style="background: #a80033; color: #f5f5f5" title="#A80033 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#A80033</div>
+          </div>
+          <div class="swatch" style="background: #770021; color: #f5f5f5" title="#770021 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#770021</div>
+          </div>
+          <div class="swatch" style="background: #480011; color: #f5f5f5" title="#480011 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#480011</div>
+          </div>
+          <div class="swatch" style="background: #2a0006; color: #f5f5f5" title="#2A0006 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#2A0006</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #64748b"></span><span class="name">#64748B</span
+          ><span class="meta">slot 600 · L=0.5544 C=0.0407</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #f3f5f9; color: #111111" title="#F3F5F9 shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#F3F5F9</div>
+          </div>
+          <div class="swatch" style="background: #e5ebf3; color: #111111" title="#E5EBF3 shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#E5EBF3</div>
+          </div>
+          <div class="swatch" style="background: #d1dae7; color: #111111" title="#D1DAE7 shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#D1DAE7</div>
+          </div>
+          <div class="swatch" style="background: #b9c5d7; color: #111111" title="#B9C5D7 shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#B9C5D7</div>
+          </div>
+          <div class="swatch" style="background: #9cabc0; color: #f5f5f5" title="#9CABC0 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#9CABC0</div>
+          </div>
+          <div class="swatch" style="background: #8091a8; color: #f5f5f5" title="#8091A8 shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#8091A8</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #64748b; color: #f5f5f5"
+            title="#64748B shade 600 (slot)"
+          >
+            <div class="shade">600*</div>
+            <div class="hex">#64748B</div>
+          </div>
+          <div class="swatch" style="background: #4b596d; color: #f5f5f5" title="#4B596D shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#4B596D</div>
+          </div>
+          <div class="swatch" style="background: #323d4e; color: #f5f5f5" title="#323D4E shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#323D4E</div>
+          </div>
+          <div class="swatch" style="background: #1b2330; color: #f5f5f5" title="#1B2330 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#1B2330</div>
+          </div>
+          <div class="swatch" style="background: #0c121b; color: #f5f5f5" title="#0C121B shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#0C121B</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #6b7280"></span><span class="name">#6B7280</span
+          ><span class="meta">slot 600 · L=0.5510 C=0.0234</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #f4f5f7; color: #111111" title="#F4F5F7 shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#F4F5F7</div>
+          </div>
+          <div class="swatch" style="background: #e8eaef; color: #111111" title="#E8EAEF shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#E8EAEF</div>
+          </div>
+          <div class="swatch" style="background: #d5d9e1; color: #111111" title="#D5D9E1 shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#D5D9E1</div>
+          </div>
+          <div class="swatch" style="background: #bfc4cf; color: #111111" title="#BFC4CF shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#BFC4CF</div>
+          </div>
+          <div class="swatch" style="background: #a2a9b6; color: #f5f5f5" title="#A2A9B6 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#A2A9B6</div>
+          </div>
+          <div class="swatch" style="background: #878f9d; color: #f5f5f5" title="#878F9D shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#878F9D</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #6b7280; color: #f5f5f5"
+            title="#6B7280 shade 600 (slot)"
+          >
+            <div class="shade">600*</div>
+            <div class="hex">#6B7280</div>
+          </div>
+          <div class="swatch" style="background: #525864; color: #f5f5f5" title="#525864 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#525864</div>
+          </div>
+          <div class="swatch" style="background: #373c46; color: #f5f5f5" title="#373C46 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#373C46</div>
+          </div>
+          <div class="swatch" style="background: #1f232a; color: #f5f5f5" title="#1F232A shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#1F232A</div>
+          </div>
+          <div class="swatch" style="background: #0f1217; color: #f5f5f5" title="#0F1217 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#0F1217</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #71717a"></span><span class="name">#71717A</span
+          ><span class="meta">slot 600 · L=0.5517 C=0.0138</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #f5f5f6; color: #111111" title="#F5F5F6 shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#F5F5F6</div>
+          </div>
+          <div class="swatch" style="background: #eaeaed; color: #111111" title="#EAEAED shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#EAEAED</div>
+          </div>
+          <div class="swatch" style="background: #d8d8dd; color: #111111" title="#D8D8DD shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#D8D8DD</div>
+          </div>
+          <div class="swatch" style="background: #c3c3ca; color: #111111" title="#C3C3CA shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#C3C3CA</div>
+          </div>
+          <div class="swatch" style="background: #a8a8b0; color: #f5f5f5" title="#A8A8B0 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#A8A8B0</div>
+          </div>
+          <div class="swatch" style="background: #8e8e97; color: #f5f5f5" title="#8E8E97 shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#8E8E97</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #71717a; color: #f5f5f5"
+            title="#71717A shade 600 (slot)"
+          >
+            <div class="shade">600*</div>
+            <div class="hex">#71717A</div>
+          </div>
+          <div class="swatch" style="background: #57575f; color: #f5f5f5" title="#57575F shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#57575F</div>
+          </div>
+          <div class="swatch" style="background: #3b3b42; color: #f5f5f5" title="#3B3B42 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#3B3B42</div>
+          </div>
+          <div class="swatch" style="background: #222227; color: #f5f5f5" title="#222227 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#222227</div>
+          </div>
+          <div class="swatch" style="background: #111115; color: #f5f5f5" title="#111115 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#111115</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #78716c"></span><span class="name">#78716C</span
+          ><span class="meta">slot 600 · L=0.5534 C=0.0116</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #f6f5f4; color: #111111" title="#F6F5F4 shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#F6F5F4</div>
+          </div>
+          <div class="swatch" style="background: #eceae8; color: #111111" title="#ECEAE8 shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#ECEAE8</div>
+          </div>
+          <div class="swatch" style="background: #dcd8d5; color: #111111" title="#DCD8D5 shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#DCD8D5</div>
+          </div>
+          <div class="swatch" style="background: #c8c3bf; color: #111111" title="#C8C3BF shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#C8C3BF</div>
+          </div>
+          <div class="swatch" style="background: #aea8a3; color: #f5f5f5" title="#AEA8A3 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#AEA8A3</div>
+          </div>
+          <div class="swatch" style="background: #958d88; color: #f5f5f5" title="#958D88 shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#958D88</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #78716c; color: #f5f5f5"
+            title="#78716C shade 600 (slot)"
+          >
+            <div class="shade">600*</div>
+            <div class="hex">#78716C</div>
+          </div>
+          <div class="swatch" style="background: #5d5752; color: #f5f5f5" title="#5D5752 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#5D5752</div>
+          </div>
+          <div class="swatch" style="background: #403b38; color: #f5f5f5" title="#403B38 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#403B38</div>
+          </div>
+          <div class="swatch" style="background: #26221f; color: #f5f5f5" title="#26221F shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#26221F</div>
+          </div>
+          <div class="swatch" style="background: #14110f; color: #f5f5f5" title="#14110F shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#14110F</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #7d8c82"></span><span class="name">#7D8C82</span
+          ><span class="meta">slot 600 · L=0.6249 C=0.0229</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #f3f6f4; color: #111111" title="#F3F6F4 shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#F3F6F4</div>
+          </div>
+          <div class="swatch" style="background: #e9eeea; color: #111111" title="#E9EEEA shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#E9EEEA</div>
+          </div>
+          <div class="swatch" style="background: #d8e0db; color: #111111" title="#D8E0DB shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#D8E0DB</div>
+          </div>
+          <div class="swatch" style="background: #c5d0c8; color: #111111" title="#C5D0C8 shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#C5D0C8</div>
+          </div>
+          <div class="swatch" style="background: #acbab1; color: #111111" title="#ACBAB1 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#ACBAB1</div>
+          </div>
+          <div class="swatch" style="background: #95a49a; color: #f5f5f5" title="#95A49A shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#95A49A</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #7d8c82; color: #f5f5f5"
+            title="#7D8C82 shade 600 (slot)"
+          >
+            <div class="shade">600*</div>
+            <div class="hex">#7D8C82</div>
+          </div>
+          <div class="swatch" style="background: #5e6b62; color: #f5f5f5" title="#5E6B62 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#5E6B62</div>
+          </div>
+          <div class="swatch" style="background: #3e4841; color: #f5f5f5" title="#3E4841 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#3E4841</div>
+          </div>
+          <div class="swatch" style="background: #202823; color: #f5f5f5" title="#202823 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#202823</div>
+          </div>
+          <div class="swatch" style="background: #0e1310; color: #f5f5f5" title="#0E1310 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#0E1310</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #f0f7f2"></span><span class="name">#F0F7F2</span
+          ><span class="meta">slot 50 · L=0.9695 C=0.0099</span>
+        </div>
+        <div class="swatches">
+          <div
+            class="swatch slot"
+            style="background: #f0f7f2; color: #111111"
+            title="#F0F7F2 shade 50 (slot)"
+          >
+            <div class="shade">50*</div>
+            <div class="hex">#F0F7F2</div>
+          </div>
+          <div class="swatch" style="background: #e4eee7; color: #111111" title="#E4EEE7 shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#E4EEE7</div>
+          </div>
+          <div class="swatch" style="background: #d3ded6; color: #111111" title="#D3DED6 shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#D3DED6</div>
+          </div>
+          <div class="swatch" style="background: #c0cac3; color: #111111" title="#C0CAC3 shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#C0CAC3</div>
+          </div>
+          <div class="swatch" style="background: #a7b1aa; color: #f5f5f5" title="#A7B1AA shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#A7B1AA</div>
+          </div>
+          <div class="swatch" style="background: #8e9891; color: #f5f5f5" title="#8E9891 shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#8E9891</div>
+          </div>
+          <div class="swatch" style="background: #747d76; color: #f5f5f5" title="#747D76 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#747D76</div>
+          </div>
+          <div class="swatch" style="background: #57605a; color: #f5f5f5" title="#57605A shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#57605A</div>
+          </div>
+          <div class="swatch" style="background: #3a423c; color: #f5f5f5" title="#3A423C shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#3A423C</div>
+          </div>
+          <div class="swatch" style="background: #1e2621; color: #f5f5f5" title="#1E2621 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#1E2621</div>
+          </div>
+          <div class="swatch" style="background: #0c140f; color: #f5f5f5" title="#0C140F shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#0C140F</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #0e1310"></span><span class="name">#0E1310</span
+          ><span class="meta">slot 950 · L=0.1802 C=0.0099</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #f4f6f4; color: #111111" title="#F4F6F4 shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#F4F6F4</div>
+          </div>
+          <div class="swatch" style="background: #e8ecea; color: #111111" title="#E8ECEA shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#E8ECEA</div>
+          </div>
+          <div class="swatch" style="background: #d6ddd8; color: #111111" title="#D6DDD8 shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#D6DDD8</div>
+          </div>
+          <div class="swatch" style="background: #c1cac4; color: #111111" title="#C1CAC4 shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#C1CAC4</div>
+          </div>
+          <div class="swatch" style="background: #a7b1ab; color: #f5f5f5" title="#A7B1AB shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#A7B1AB</div>
+          </div>
+          <div class="swatch" style="background: #8f9892; color: #f5f5f5" title="#8F9892 shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#8F9892</div>
+          </div>
+          <div class="swatch" style="background: #747d77; color: #f5f5f5" title="#747D77 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#747D77</div>
+          </div>
+          <div class="swatch" style="background: #58605b; color: #f5f5f5" title="#58605B shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#58605B</div>
+          </div>
+          <div class="swatch" style="background: #3a423d; color: #f5f5f5" title="#3A423D shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#3A423D</div>
+          </div>
+          <div class="swatch" style="background: #1f2622; color: #f5f5f5" title="#1F2622 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#1F2622</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #0e1310; color: #f5f5f5"
+            title="#0E1310 shade 950 (slot)"
+          >
+            <div class="shade">950*</div>
+            <div class="hex">#0E1310</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #feffff"></span><span class="name">#FEFFFF</span
+          ><span class="meta">slot 50 · L=0.9992 C=0.0011</span>
+        </div>
+        <div class="swatches">
+          <div
+            class="swatch slot"
+            style="background: #feffff; color: #111111"
+            title="#FEFFFF shade 50 (slot)"
+          >
+            <div class="shade">50*</div>
+            <div class="hex">#FEFFFF</div>
+          </div>
+          <div class="swatch" style="background: #f3f5f5; color: #111111" title="#F3F5F5 shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#F3F5F5</div>
+          </div>
+          <div class="swatch" style="background: #e2e4e4; color: #111111" title="#E2E4E4 shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#E2E4E4</div>
+          </div>
+          <div class="swatch" style="background: #cecfcf; color: #111111" title="#CECFCF shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#CECFCF</div>
+          </div>
+          <div class="swatch" style="background: #b3b5b5; color: #111111" title="#B3B5B5 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#B3B5B5</div>
+          </div>
+          <div class="swatch" style="background: #9a9b9b; color: #f5f5f5" title="#9A9B9B shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#9A9B9B</div>
+          </div>
+          <div class="swatch" style="background: #7e7f7f; color: #f5f5f5" title="#7E7F7F shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#7E7F7F</div>
+          </div>
+          <div class="swatch" style="background: #606161; color: #f5f5f5" title="#606161 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#606161</div>
+          </div>
+          <div class="swatch" style="background: #414242; color: #f5f5f5" title="#414242 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#414242</div>
+          </div>
+          <div class="swatch" style="background: #242525; color: #f5f5f5" title="#242525 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#242525</div>
+          </div>
+          <div class="swatch" style="background: #111212; color: #f5f5f5" title="#111212 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#111212</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #f4eeff"></span><span class="name">#F4EEFF</span
+          ><span class="meta">slot 50 · L=0.9587 C=0.0234</span>
+        </div>
+        <div class="swatches">
+          <div
+            class="swatch slot"
+            style="background: #f4eeff; color: #111111"
+            title="#F4EEFF shade 50 (slot)"
+          >
+            <div class="shade">50*</div>
+            <div class="hex">#F4EEFF</div>
+          </div>
+          <div class="swatch" style="background: #ece3fc; color: #111111" title="#ECE3FC shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#ECE3FC</div>
+          </div>
+          <div class="swatch" style="background: #dbd2eb; color: #111111" title="#DBD2EB shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#DBD2EB</div>
+          </div>
+          <div class="swatch" style="background: #c8bfd8; color: #111111" title="#C8BFD8 shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#C8BFD8</div>
+          </div>
+          <div class="swatch" style="background: #afa7be; color: #f5f5f5" title="#AFA7BE shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#AFA7BE</div>
+          </div>
+          <div class="swatch" style="background: #978ea6; color: #f5f5f5" title="#978EA6 shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#978EA6</div>
+          </div>
+          <div class="swatch" style="background: #7c748a; color: #f5f5f5" title="#7C748A shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#7C748A</div>
+          </div>
+          <div class="swatch" style="background: #60586d; color: #f5f5f5" title="#60586D shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#60586D</div>
+          </div>
+          <div class="swatch" style="background: #423b4f; color: #f5f5f5" title="#423B4F shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#423B4F</div>
+          </div>
+          <div class="swatch" style="background: #272032; color: #f5f5f5" title="#272032 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#272032</div>
+          </div>
+          <div class="swatch" style="background: #140e1e; color: #f5f5f5" title="#140E1E shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#140E1E</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #1a1025"></span><span class="name">#1A1025</span
+          ><span class="meta">slot 950 · L=0.1978 C=0.0429</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #f7f3fc; color: #111111" title="#F7F3FC shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#F7F3FC</div>
+          </div>
+          <div class="swatch" style="background: #efe7fa; color: #111111" title="#EFE7FA shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#EFE7FA</div>
+          </div>
+          <div class="swatch" style="background: #e2d5f3; color: #111111" title="#E2D5F3 shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#E2D5F3</div>
+          </div>
+          <div class="swatch" style="background: #d1bfe8; color: #111111" title="#D1BFE8 shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#D1BFE8</div>
+          </div>
+          <div class="swatch" style="background: #b9a6d1; color: #f5f5f5" title="#B9A6D1 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#B9A6D1</div>
+          </div>
+          <div class="swatch" style="background: #a08eb8; color: #f5f5f5" title="#A08EB8 shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#A08EB8</div>
+          </div>
+          <div class="swatch" style="background: #86739c; color: #f5f5f5" title="#86739C shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#86739C</div>
+          </div>
+          <div class="swatch" style="background: #69577e; color: #f5f5f5" title="#69577E shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#69577E</div>
+          </div>
+          <div class="swatch" style="background: #4b3a5f; color: #f5f5f5" title="#4B3A5F shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#4B3A5F</div>
+          </div>
+          <div class="swatch" style="background: #2e203e; color: #f5f5f5" title="#2E203E shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#2E203E</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #1a1025; color: #f5f5f5"
+            title="#1A1025 shade 950 (slot)"
+          >
+            <div class="shade">950*</div>
+            <div class="hex">#1A1025</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #ffffff"></span><span class="name">#FFFFFF</span
+          ><span class="meta">slot 50 · L=1.0000 C=0.0000</span>
+        </div>
+        <div class="swatches">
+          <div
+            class="swatch slot"
+            style="background: #ffffff; color: #111111"
+            title="#FFFFFF shade 50 (slot)"
+          >
+            <div class="shade">50*</div>
+            <div class="hex">#FFFFFF</div>
+          </div>
+          <div class="swatch" style="background: #f5f5f5; color: #111111" title="#F5F5F5 shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#F5F5F5</div>
+          </div>
+          <div class="swatch" style="background: #e3e3e3; color: #111111" title="#E3E3E3 shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#E3E3E3</div>
+          </div>
+          <div class="swatch" style="background: #cfcfcf; color: #111111" title="#CFCFCF shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#CFCFCF</div>
+          </div>
+          <div class="swatch" style="background: #b5b5b5; color: #111111" title="#B5B5B5 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#B5B5B5</div>
+          </div>
+          <div class="swatch" style="background: #9b9b9b; color: #f5f5f5" title="#9B9B9B shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#9B9B9B</div>
+          </div>
+          <div class="swatch" style="background: #7f7f7f; color: #f5f5f5" title="#7F7F7F shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#7F7F7F</div>
+          </div>
+          <div class="swatch" style="background: #616161; color: #f5f5f5" title="#616161 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#616161</div>
+          </div>
+          <div class="swatch" style="background: #424242; color: #f5f5f5" title="#424242 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#424242</div>
+          </div>
+          <div class="swatch" style="background: #252525; color: #f5f5f5" title="#252525 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#252525</div>
+          </div>
+          <div class="swatch" style="background: #121212; color: #f5f5f5" title="#121212 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#121212</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #000000"></span><span class="name">#000000</span
+          ><span class="meta">slot 950 · L=0.0000 C=0.0000</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #f5f5f5; color: #111111" title="#F5F5F5 shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#F5F5F5</div>
+          </div>
+          <div class="swatch" style="background: #e9e9e9; color: #111111" title="#E9E9E9 shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#E9E9E9</div>
+          </div>
+          <div class="swatch" style="background: #d5d5d5; color: #111111" title="#D5D5D5 shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#D5D5D5</div>
+          </div>
+          <div class="swatch" style="background: #bdbdbd; color: #111111" title="#BDBDBD shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#BDBDBD</div>
+          </div>
+          <div class="swatch" style="background: #9e9e9e; color: #f5f5f5" title="#9E9E9E shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#9E9E9E</div>
+          </div>
+          <div class="swatch" style="background: #818181; color: #f5f5f5" title="#818181 shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#818181</div>
+          </div>
+          <div class="swatch" style="background: #616161; color: #f5f5f5" title="#616161 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#616161</div>
+          </div>
+          <div class="swatch" style="background: #3f3f3f; color: #f5f5f5" title="#3F3F3F shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#3F3F3F</div>
+          </div>
+          <div class="swatch" style="background: #1e1e1e; color: #f5f5f5" title="#1E1E1E shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#1E1E1E</div>
+          </div>
+          <div class="swatch" style="background: #030303; color: #f5f5f5" title="#030303 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#030303</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #000000; color: #f5f5f5"
+            title="#000000 shade 950 (slot)"
+          >
+            <div class="shade">950*</div>
+            <div class="hex">#000000</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #000100"></span><span class="name">#000100</span
+          ><span class="meta">slot 950 · L=0.0582 C=0.0198</span>
+        </div>
+        <div class="swatches">
+          <div class="swatch" style="background: #f5f5f5; color: #111111" title="#F5F5F5 shade 50">
+            <div class="shade">50</div>
+            <div class="hex">#F5F5F5</div>
+          </div>
+          <div class="swatch" style="background: #e9e9e9; color: #111111" title="#E9E9E9 shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#E9E9E9</div>
+          </div>
+          <div class="swatch" style="background: #d7d7d7; color: #111111" title="#D7D7D7 shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#D7D7D7</div>
+          </div>
+          <div class="swatch" style="background: #c0c0c0; color: #111111" title="#C0C0C0 shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#C0C0C0</div>
+          </div>
+          <div class="swatch" style="background: #a3a3a3; color: #f5f5f5" title="#A3A3A3 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#A3A3A3</div>
+          </div>
+          <div class="swatch" style="background: #878787; color: #f5f5f5" title="#878787 shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#878787</div>
+          </div>
+          <div class="swatch" style="background: #696969; color: #f5f5f5" title="#696969 shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#696969</div>
+          </div>
+          <div class="swatch" style="background: #494949; color: #f5f5f5" title="#494949 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#494949</div>
+          </div>
+          <div class="swatch" style="background: #282828; color: #f5f5f5" title="#282828 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#282828</div>
+          </div>
+          <div class="swatch" style="background: #0b0b0b; color: #f5f5f5" title="#0B0B0B shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#0B0B0B</div>
+          </div>
+          <div
+            class="swatch slot"
+            style="background: #000100; color: #f5f5f5"
+            title="#000100 shade 950 (slot)"
+          >
+            <div class="shade">950*</div>
+            <div class="hex">#000100</div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <span class="dot" style="background: #fffeff"></span><span class="name">#FFFEFF</span
+          ><span class="meta">slot 50 · L=0.9981 C=0.0017</span>
+        </div>
+        <div class="swatches">
+          <div
+            class="swatch slot"
+            style="background: #fffeff; color: #111111"
+            title="#FFFEFF shade 50 (slot)"
+          >
+            <div class="shade">50*</div>
+            <div class="hex">#FFFEFF</div>
+          </div>
+          <div class="swatch" style="background: #f5f3f5; color: #111111" title="#F5F3F5 shade 100">
+            <div class="shade">100</div>
+            <div class="hex">#F5F3F5</div>
+          </div>
+          <div class="swatch" style="background: #e4e2e4; color: #111111" title="#E4E2E4 shade 200">
+            <div class="shade">200</div>
+            <div class="hex">#E4E2E4</div>
+          </div>
+          <div class="swatch" style="background: #cfcecf; color: #111111" title="#CFCECF shade 300">
+            <div class="shade">300</div>
+            <div class="hex">#CFCECF</div>
+          </div>
+          <div class="swatch" style="background: #b5b4b5; color: #111111" title="#B5B4B5 shade 400">
+            <div class="shade">400</div>
+            <div class="hex">#B5B4B5</div>
+          </div>
+          <div class="swatch" style="background: #9b9a9b; color: #f5f5f5" title="#9B9A9B shade 500">
+            <div class="shade">500</div>
+            <div class="hex">#9B9A9B</div>
+          </div>
+          <div class="swatch" style="background: #7f7e7f; color: #f5f5f5" title="#7F7E7F shade 600">
+            <div class="shade">600</div>
+            <div class="hex">#7F7E7F</div>
+          </div>
+          <div class="swatch" style="background: #616061; color: #f5f5f5" title="#616061 shade 700">
+            <div class="shade">700</div>
+            <div class="hex">#616061</div>
+          </div>
+          <div class="swatch" style="background: #424142; color: #f5f5f5" title="#424142 shade 800">
+            <div class="shade">800</div>
+            <div class="hex">#424142</div>
+          </div>
+          <div class="swatch" style="background: #252425; color: #f5f5f5" title="#252425 shade 900">
+            <div class="shade">900</div>
+            <div class="hex">#252425</div>
+          </div>
+          <div class="swatch" style="background: #121112; color: #f5f5f5" title="#121112 shade 950">
+            <div class="shade">950</div>
+            <div class="hex">#121112</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.getElementById('toggle').addEventListener('click', function () {
+        document.body.classList.toggle('light');
+      });
+    </script>
+  </body>
+</html>

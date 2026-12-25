@@ -1,0 +1,5 @@
+=== Stage 6 audit: end-to-end generateAdaptiveHarmony performance ===
+Seed: 0x51A6E6E6 (1369892582)
+100,000 random HEX colors: mean 0.046890 ms, p50 0.041200 ms, p95 0.072100 ms, p99 0.140200 ms, max 7.324600 ms, 21326.6 calls/s
+p99 budget (< 0.25 ms): PASS
+10,000-call loop (#6750A4): total 319.77 ms, 0.031977 ms/call, 31272.8 calls/s

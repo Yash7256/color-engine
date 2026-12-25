@@ -1,0 +1,16 @@
+﻿[NoCoverage] BlockStatement src/adaptive-harmony/validate-scale.ts:362:26 -       if (anchorStep <= 0) { -         continue;
+[Survived] EqualityOperator src/adaptive-harmony/validate-scale.ts:74:18 -       (channel) => channel >= -GAMUT_EPSILON && channel <= 1 + GAMUT_EPSILON, +       (channel) => channel > -GAMUT_EPSILON && channel <= 1 + GAMUT_EPSILON,
+[Survived] ConditionalExpression src/adaptive-harmony/validate-scale.ts:110:5 -       typeof c === 'number' && +       true &&
+[Survived] ConditionalExpression src/adaptive-harmony/validate-scale.ts:113:5 -       typeof h === 'number' && +       true &&
+[Survived] ConditionalExpression src/adaptive-harmony/validate-scale.ts:142:14 -         return typeof component === 'number' && Number.isInteger(component) && component >= 0 && component <= 255; +         return true && Number.isInteger(component) && component >= 0 && component <= 255;
+[Survived] EqualityOperator src/adaptive-harmony/validate-scale.ts:329:9 -       if (step < MIN_LIGHTNESS_STEP_ERROR) { +       if (step <= MIN_LIGHTNESS_STEP_ERROR) {
+[Survived] EqualityOperator src/adaptive-harmony/validate-scale.ts:339:16 -       } else if (step < MIN_LIGHTNESS_STEP) { +       } else if (step <= MIN_LIGHTNESS_STEP) {
+[Survived] ArrayDeclaration src/adaptive-harmony/validate-scale.ts:354:37 -     const normalizedSteps: number[] = []; +     const normalizedSteps: number[] = ["Stryker was here"];
+[Survived] ConditionalExpression src/adaptive-harmony/validate-scale.ts:362:9 -       if (anchorStep <= 0) { +       if (false) {
+[Survived] EqualityOperator src/adaptive-harmony/validate-scale.ts:362:9 -       if (anchorStep <= 0) { +       if (anchorStep < 0) {
+[Survived] ConditionalExpression src/adaptive-harmony/validate-scale.ts:368:7 -     if (positiveSteps.length > 0) { +     if (true) {
+[Survived] EqualityOperator src/adaptive-harmony/validate-scale.ts:368:7 -     if (positiveSteps.length > 0) { +     if (positiveSteps.length >= 0) {
+[Survived] EqualityOperator src/adaptive-harmony/validate-scale.ts:370:9 -       if (ratio > STEP_RATIO_MAX) { +       if (ratio >= STEP_RATIO_MAX) {
+[Survived] EqualityOperator src/adaptive-harmony/validate-scale.ts:408:9 -       if (drift > HUE_DRIFT_MAX) { +       if (drift >= HUE_DRIFT_MAX) {
+[Survived] EqualityOperator src/adaptive-harmony/validate-scale.ts:424:9 -       if (deviation > ENDPOINT_TOLERANCE) { +       if (deviation >= ENDPOINT_TOLERANCE) {
+[Survived] EqualityOperator src/adaptive-harmony/validate-scale.ts:438:9 -       if (deviation > ENDPOINT_TOLERANCE) { +       if (deviation >= ENDPOINT_TOLERANCE) {
