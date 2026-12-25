@@ -7,9 +7,9 @@ browser-safe (no Node builtins in the bundle).
 ## Install
 
 ```sh
-pnpm add color-engine
-# or: npm install color-engine
-# or: yarn add color-engine
+pnpm add adaptive-harmony
+# or: npm install adaptive-harmony
+# or: yarn add adaptive-harmony
 ```
 
 Requires Node.js 22 or newer for the package tooling; the bundled ESM/CJS output
@@ -31,7 +31,7 @@ has no runtime dependencies and works in browsers. The package is currently mark
 ## Quick start
 
 ```ts
-import { generateAdaptiveHarmony } from 'color-engine';
+import { generateAdaptiveHarmony } from 'adaptive-harmony';
 
 const result = generateAdaptiveHarmony({ primary: '#6750A4' });
 console.log(result.primary.assignedShade); // 700
@@ -56,7 +56,7 @@ Printed output:
 A non-throwing variant is also available:
 
 ```ts
-import { tryGenerateAdaptiveHarmony } from 'color-engine';
+import { tryGenerateAdaptiveHarmony } from 'adaptive-harmony';
 
 const outcome = tryGenerateAdaptiveHarmony({ primary: '#f60' });
 if (outcome.ok) {
@@ -69,7 +69,7 @@ if (outcome.ok) {
 `parseHex` is exposed for strict HEX validation on its own:
 
 ```ts
-import { parseHex } from 'color-engine';
+import { parseHex } from 'adaptive-harmony';
 
 const parsed = parseHex('#f60');
 if (parsed.ok) {

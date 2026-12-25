@@ -1,5 +1,5 @@
 /**
- * Public entry point for color-engine: adaptive harmony generation,
+ * Public entry point for adaptive-harmony: adaptive harmony generation,
  * strict hex parsing, and engine error types.
  */
 

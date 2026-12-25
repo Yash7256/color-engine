@@ -44,9 +44,9 @@ const packInfo = Array.isArray(parsedPack) ? parsedPack[0] : Object.values(parse
 const tarPath = join(tarDir, packInfo.filename);
 console.log(`Packed tarball: ${tarPath} (size=${packInfo.size} bytes, unpacked=${packInfo.unpackedSize} bytes, files=${packInfo.files.length})`);
 
-// Helper: unpack tarball into a consumer's node_modules/color-engine
+// Helper: unpack tarball into a consumer's node_modules/adaptive-harmony
 function installTarball(consumerDir) {
-  const dest = join(consumerDir, 'node_modules', 'color-engine');
+  const dest = join(consumerDir, 'node_modules', 'adaptive-harmony');
   mkdirSync(dest, { recursive: true });
   execFileSync('tar', ['-xzf', tarPath, '-C', dest, '--strip-components=1'], { stdio: 'inherit' });
 }
@@ -62,7 +62,7 @@ const results = [];
   writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'c-esm', type: 'module' }, null, 2));
   writeFileSync(join(dir, 'index.mjs'), `
 import assert from 'node:assert/strict';
-import { generateAdaptiveHarmony, tryGenerateAdaptiveHarmony, parseHex, ColorEngineError, COLOR_ERROR_MESSAGES, ALGORITHM_VERSION, SHADES } from 'color-engine';
+import { generateAdaptiveHarmony, tryGenerateAdaptiveHarmony, parseHex, ColorEngineError, COLOR_ERROR_MESSAGES, ALGORITHM_VERSION, SHADES } from 'adaptive-harmony';
 const r = generateAdaptiveHarmony({ primary: '#6750A4' });
 assert.equal(r.primary.assignedShade, 700);
 assert.equal(r.shades[500], '#9D85E7');
@@ -89,7 +89,7 @@ console.log('ESM_OK', JSON.stringify(r.shades));
   writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'c-cjs', type: 'commonjs' }, null, 2));
   writeFileSync(join(dir, 'index.cjs'), `
 const assert = require('node:assert/strict');
-const { generateAdaptiveHarmony, tryGenerateAdaptiveHarmony, parseHex, ColorEngineError, COLOR_ERROR_MESSAGES, ALGORITHM_VERSION, SHADES } = require('color-engine');
+const { generateAdaptiveHarmony, tryGenerateAdaptiveHarmony, parseHex, ColorEngineError, COLOR_ERROR_MESSAGES, ALGORITHM_VERSION, SHADES } = require('adaptive-harmony');
 const r = generateAdaptiveHarmony({ primary: '#6750A4' });
 assert.equal(r.primary.assignedShade, 700);
 assert.equal(r.shades[500], '#9D85E7');
@@ -145,7 +145,7 @@ import {
   type ParsedHex,
   type ColorError,
   type ColorErrorCode,
-} from 'color-engine';
+} from 'adaptive-harmony';
 
 const r: AdaptiveHarmonyResult = generateAdaptiveHarmony({ primary: '#6750A4' });
 const shade: Shade = r.primary.assignedShade;
@@ -161,7 +161,7 @@ const e = new ColorEngineError('INVALID_OPTIONS', 'msg');
 void [shade, parsed, ec, sc, ss, e, COLOR_ERROR_MESSAGES, ALGORITHM_VERSION, SHADES];
 `);
   writeFileSync(join(dir, 'index.cts'), `
-import { generateAdaptiveHarmony, type AdaptiveHarmonyResult } from 'color-engine';
+import { generateAdaptiveHarmony, type AdaptiveHarmonyResult } from 'adaptive-harmony';
 const r: AdaptiveHarmonyResult = generateAdaptiveHarmony({ primary: '#6750A4' });
 void r;
 `);
@@ -210,7 +210,7 @@ import {
   type ParseHexResult,
   type ColorError,
   type ColorErrorCode,
-} from 'color-engine';
+} from 'adaptive-harmony';
 const r: AdaptiveHarmonyResult = generateAdaptiveHarmony({ primary: '#6750A4' });
 const s: Shade = r.primary.assignedShade;
 const p: ParseHexResult = parseHex('#f60');
@@ -248,7 +248,7 @@ void [s, c, errObj, ic, is, ColorEngineError, COLOR_ERROR_MESSAGES, ALGORITHM_VE
 </body>
 </html>`);
   writeFileSync(join(dir, 'src', 'main.js'), `
-import { generateAdaptiveHarmony, SHADES } from 'color-engine';
+import { generateAdaptiveHarmony, SHADES } from 'adaptive-harmony';
 const result = generateAdaptiveHarmony({ primary: '#6750A4' });
 const root = document.getElementById('app');
 const list = document.createElement('ul');
