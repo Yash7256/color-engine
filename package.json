@@ -71,13 +71,13 @@
     "@vitest/coverage-v8": "^5.1.2",
     "culori": "^4.0.2",
     "eslint": "^10.17.0",
-    "playwright-core": "1.65.1",
+    "playwright-core": "1.66.1",
     "prettier": "^3.10.3",
     "publint": "0.3.25",
-    "tsdown": "^0.23.10",
+    "tsdown": "^0.23.11",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.76.0",
+    "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2"
   }
 }
