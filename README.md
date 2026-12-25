@@ -39,7 +39,7 @@ console.log(result.shades[50]); // #F5F3FF
 console.log(result.shades[500]); // #9D85E7
 console.log(result.shades[700]); // #6750A4
 console.log(result.shades[950]); // #14082D
-console.log(result.metadata.algorithmVersion); // 1.0.0
+console.log(result.metadata.algorithmVersion); // 2.0.0
 ```
 
 Printed output:
@@ -50,7 +50,7 @@ Printed output:
 #9D85E7
 #6750A4
 #14082D
-1.0.0
+2.0.0
 ```
 
 A non-throwing variant is also available:
@@ -81,12 +81,13 @@ if (parsed.ok) {
 ## Options reference
 
 `generateAdaptiveHarmony(options: unknown)` and
-`tryGenerateAdaptiveHarmony(options: unknown)` accept a plain object with exactly
-one own key, `primary`:
+`tryGenerateAdaptiveHarmony(options: unknown)` accept a plain object with a required
+`primary` key and an optional `slot` key:
 
-| Key       | Type     | Description                                                                         |
-| --------- | -------- | ----------------------------------------------------------------------------------- |
-| `primary` | `string` | Strict `#RGB` or `#RRGGBB` hex color. No trimming, coercion, or color-name parsing. |
+| Key       | Type     | Description                                                                                 |
+| --------- | -------- | ------------------------------------------------------------------------------------------- |
+| `primary` | `string` | Strict `#RGB` or `#RRGGBB` hex color. No trimming, coercion, or color-name parsing.         |
+| `slot`    | `Shade`  | Optional. Pins the primary to this shade. Impossible pins return `SCALE_VALIDATION_FAILED`. |
 
 The TypeScript interface `AdaptiveHarmonyOptions` describes the valid shape, while
 the runtime accepts `unknown` and rejects anything outside the contract with
@@ -205,7 +206,7 @@ Error-only validation codes (never appear in `metadata.warnings`):
 
 ## Versioning and golden-test policy
 
-`ALGORITHM_VERSION` (currently `1.0.0`) identifies the exact generated output.
+`ALGORITHM_VERSION` (currently `2.0.0`) identifies the exact generated output.
 Any change that alters generated HEX values, primary analysis, assigned slots,
 or warnings is a breaking algorithm change:
 
@@ -217,6 +218,14 @@ or warnings is a breaking algorithm change:
 
 See `docs/ALGORITHM.md` for the full pipeline and the audit data behind every
 constant.
+
+## Using the scale accessibly
+
+- Text: use shade 700 or darker on shade 50, and 800 or darker on shade 100.
+- Shade 600 on 50 often fails WCAG 4.5:1. Do not use it for normal text.
+- `500` is not necessarily your input color. Read `primary.assignedShade`.
+- While a color picker is being dragged, pass the first `assignedShade` back as `slot`.
+  If that returns an error, call again without `slot`.
 
 ## Limitations
 
