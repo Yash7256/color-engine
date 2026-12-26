@@ -1,6 +1,6 @@
 {
   "name": "adaptive-harmony",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Pure color engine for designers — strict TypeScript, no runtime dependencies.",
   "author": "Aman Raj (Yash7256), Anvik Labs",
   "type": "module",
@@ -27,6 +27,14 @@
       },
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
+    },
+    "./palette": {
+      "types": {
+        "import": "./dist/palette/index.d.ts",
+        "require": "./dist/palette/index.d.cts"
+      },
+      "import": "./dist/palette/index.js",
+      "require": "./dist/palette/index.cjs"
     }
   },
   "main": "./dist/index.cjs",
@@ -34,6 +42,8 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
+    "palette.js",
+    "palette.d.ts",
     "README.md"
   ],
   "scripts": {

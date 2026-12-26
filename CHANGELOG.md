@@ -7,6 +7,19 @@ to generate entries on release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-26
+
+Package version 1.1.0 uses algorithm version 2.0.0 and palette version 1.0.0.
+
+### Added
+
+- Analogous secondary colour palette: `generateAdaptivePalette` and
+  `tryGenerateAdaptivePalette`, also exported from the
+  `adaptive-harmony/palette` subpath, with palette types
+  (`AdaptivePalette`, `PaletteRole`, `PaletteOptions`, `SecondaryOptions`,
+  `SecondaryDerivation`, `PaletteIssue`, `PaletteIssueCode`,
+  `PaletteDirection`).
+
 ## [1.0.0] - 2026-12-25
 
 Package version 1.0.0 uses algorithm version 2.0.0.
