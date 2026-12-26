@@ -8,6 +8,17 @@ import { runPaletteChecks } from './palette-checks';
 import { deriveSecondary } from './secondary';
 import type { AdaptivePalette, PaletteIssue } from './types';
 
+export type {
+  AdaptivePalette,
+  PaletteDirection,
+  PaletteIssue,
+  PaletteIssueCode,
+  PaletteOptions,
+  PaletteRole,
+  SecondaryDerivation,
+  SecondaryOptions,
+} from './types';
+
 function roundTo(value: number, decimals: number): number {
   const factor = 10 ** decimals;
   return Math.round(value * factor) / factor;

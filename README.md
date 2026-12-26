@@ -140,12 +140,16 @@ two adjacent shades. Optional fields are omitted rather than set to
 The public exports from the package root are:
 
 - Values: `generateAdaptiveHarmony`, `tryGenerateAdaptiveHarmony`, `parseHex`,
-  `ColorEngineError`, `COLOR_ERROR_MESSAGES`, `ALGORITHM_VERSION`, `SHADES`.
+  `ColorEngineError`, `COLOR_ERROR_MESSAGES`, `ALGORITHM_VERSION`, `SHADES`,
+  `generateAdaptivePalette`, `tryGenerateAdaptivePalette` (also available from
+  the `adaptive-harmony/palette` subpath).
 - Types: `Shade`, `AdaptiveHarmonyResult`, `AdaptiveHarmonyPrimary`,
   `AdaptiveHarmonyOptions`, `AdaptiveHarmonyWarning`, `ScaleIssue`,
   `ScaleIssueCode`, `ScaleIssueSeverity`, `ColorEngineErrorCode`,
   `ColorEngineErrorOptions`, `ParseHexResult`, `ColorError`, `ColorErrorCode`,
-  `ParsedHex`, `Result`.
+  `ParsedHex`, `Result`, `AdaptivePalette`, `PaletteRole`, `PaletteOptions`,
+  `SecondaryOptions`, `SecondaryDerivation`, `PaletteIssue`, `PaletteIssueCode`,
+  `PaletteDirection`.
 
 ## Error codes
 

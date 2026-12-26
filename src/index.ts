@@ -18,3 +18,15 @@ export type { ScaleIssue, ScaleIssueCode, ScaleIssueSeverity } from './adaptive-
 
 export { COLOR_ERROR_MESSAGES, parseHex } from './core/index';
 export type { ColorError, ColorErrorCode, ParseHexResult, ParsedHex, Result } from './core/index';
+
+export { generateAdaptivePalette, tryGenerateAdaptivePalette } from './palette/index';
+export type {
+  AdaptivePalette,
+  PaletteDirection,
+  PaletteIssue,
+  PaletteIssueCode,
+  PaletteOptions,
+  PaletteRole,
+  SecondaryDerivation,
+  SecondaryOptions,
+} from './palette/types';
