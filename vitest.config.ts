@@ -14,6 +14,7 @@ export const HEAVY_TESTS = [
   'tests/acceptance/validate-robustness.test.ts',
   'tests/core/gamut-mapping-heavy.test.ts',
   'tests/adaptive-harmony/shade-generation-heavy.test.ts',
+  'tests/palette/palette.property-heavy.test.ts',
 ] as const;
 
 export default defineConfig({
