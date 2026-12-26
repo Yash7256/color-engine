@@ -151,6 +151,51 @@ The public exports from the package root are:
   `SecondaryOptions`, `SecondaryDerivation`, `PaletteIssue`, `PaletteIssueCode`,
   `PaletteDirection`.
 
+## Palette (secondary colour)
+
+`generateAdaptivePalette` builds the primary scale and a secondary analogous
+scale: it rotates the primary hue by 30 degrees (clockwise by default), keeps
+a similar lightness and a slightly lower colour strength, then builds the
+secondary's 11 shades from that base colour. Gray primaries have no usable
+hue, so their secondary mirrors the primary. A non-throwing variant,
+`tryGenerateAdaptivePalette`, returns the same `Result` shape as
+`tryGenerateAdaptiveHarmony`. The palette types are `AdaptivePalette`,
+`PaletteRole`, `PaletteOptions`, `SecondaryOptions`, `SecondaryDerivation`,
+`PaletteIssue`, `PaletteIssueCode`, and `PaletteDirection`, also available
+from the `adaptive-harmony/palette` subpath.
+
+```ts
+import { generateAdaptivePalette } from 'adaptive-harmony';
+
+const palette = generateAdaptivePalette({ primary: '#6750A4' });
+console.log(palette.mode);
+console.log(palette.roles.secondary.primary.normalized);
+console.log(palette.roles.secondary.derivation.intendedHue);
+console.log(palette.metadata.warnings.length);
+```
+
+```text
+adaptive-palette
+#7D4D82
+323.7091
+0
+```
+
+| Option                | Type            | Description                                                             |
+| --------------------- | --------------- | ----------------------------------------------------------------------- |
+| `primary`             | `string`        | Strict `#RGB` or `#RRGGBB` hex color, as for `generateAdaptiveHarmony`. |
+| `secondary.angle`     | `number`        | Optional hue rotation in degrees, from 15 to 60. Default 30.            |
+| `secondary.direction` | `'cw' \| 'ccw'` | Optional rotation direction. Default `'cw'`; `'ccw'` rotates backwards. |
+
+Palette warnings (`result.metadata.warnings`, each `{ code, role, message, value?, limit? }`):
+
+| Code                  | Plain-language meaning                                            |
+| --------------------- | ----------------------------------------------------------------- |
+| `PRIMARY_ACHROMATIC`  | The primary has no usable hue, so the secondary mirrors it.       |
+| `ROLES_TOO_CLOSE`     | The secondary base is too close to the primary to tell apart.     |
+| `SECONDARY_HUE_DRIFT` | After rounding to HEX, the secondary hue drifted from its target. |
+| `SECONDARY_CLIPPED`   | The secondary chroma was reduced to fit the sRGB gamut.           |
+
 ## Error codes
 
 Every exception from `generateAdaptiveHarmony` is a `ColorEngineError` with a
